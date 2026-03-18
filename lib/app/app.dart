@@ -21,6 +21,8 @@ import 'package:template_project/ui/views/profile/profile_view.dart';
 import 'package:template_project/ui/views/register/register_view.dart';
 import 'package:template_project/ui/views/settings/settings_view.dart';
 import 'package:template_project/ui/views/startup/startup_view.dart';
+import 'package:template_project/ui/views/browser/browser_view.dart';
+import 'package:template_project/ui/services/browser_service.dart';
 // @stacked-import
 
 @StackedApp(
@@ -31,6 +33,7 @@ import 'package:template_project/ui/views/startup/startup_view.dart';
     MaterialRoute(page: HomeView),
     MaterialRoute(page: ProfileView),
     MaterialRoute(page: SettingsView),
+    MaterialRoute(page: BrowserView),
     // @stacked-route
   ],
   dependencies: [
@@ -54,6 +57,7 @@ import 'package:template_project/ui/views/startup/startup_view.dart';
     LazySingleton(classType: MediaUploadService),
     LazySingleton(classType: PermissionService),
     LazySingleton(classType: LoadingService),
+    LazySingleton(classType: BrowserService),
   ],
   bottomsheets: [
     StackedBottomsheet(classType: NoticeSheet),

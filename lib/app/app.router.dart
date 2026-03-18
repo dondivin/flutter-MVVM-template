@@ -6,10 +6,11 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:flutter/material.dart' as _i8;
+import 'package:flutter/material.dart' as _i9;
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart' as _i1;
-import 'package:stacked_services/stacked_services.dart' as _i9;
+import 'package:stacked_services/stacked_services.dart' as _i10;
+import 'package:template_project/ui/views/browser/browser_view.dart' as _i8;
 import 'package:template_project/ui/views/home/home_view.dart' as _i5;
 import 'package:template_project/ui/views/login/login_view.dart' as _i3;
 import 'package:template_project/ui/views/profile/profile_view.dart' as _i6;
@@ -30,6 +31,8 @@ class Routes {
 
   static const settingsView = '/settings-view';
 
+  static const browserView = '/browser-view';
+
   static const all = <String>{
     startupView,
     loginView,
@@ -37,6 +40,7 @@ class Routes {
     homeView,
     profileView,
     settingsView,
+    browserView,
   };
 }
 
@@ -66,6 +70,10 @@ class StackedRouter extends _i1.RouterBase {
       Routes.settingsView,
       page: _i7.SettingsView,
     ),
+    _i1.RouteDef(
+      Routes.browserView,
+      page: _i8.BrowserView,
+    ),
   ];
 
   final _pagesMap = <Type, _i1.StackedRouteFactory>{
@@ -73,7 +81,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<StartupViewArguments>(
         orElse: () => const StartupViewArguments(),
       );
-      return _i8.MaterialPageRoute<dynamic>(
+      return _i9.MaterialPageRoute<dynamic>(
         builder: (context) => _i2.StartupView(key: args.key),
         settings: data,
       );
@@ -82,7 +90,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<LoginViewArguments>(
         orElse: () => const LoginViewArguments(),
       );
-      return _i8.MaterialPageRoute<dynamic>(
+      return _i9.MaterialPageRoute<dynamic>(
         builder: (context) => _i3.LoginView(key: args.key),
         settings: data,
       );
@@ -91,7 +99,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<RegisterViewArguments>(
         orElse: () => const RegisterViewArguments(),
       );
-      return _i8.MaterialPageRoute<dynamic>(
+      return _i9.MaterialPageRoute<dynamic>(
         builder: (context) => _i4.RegisterView(key: args.key),
         settings: data,
       );
@@ -100,7 +108,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<HomeViewArguments>(
         orElse: () => const HomeViewArguments(),
       );
-      return _i8.MaterialPageRoute<dynamic>(
+      return _i9.MaterialPageRoute<dynamic>(
         builder: (context) => _i5.HomeView(key: args.key),
         settings: data,
       );
@@ -109,7 +117,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<ProfileViewArguments>(
         orElse: () => const ProfileViewArguments(),
       );
-      return _i8.MaterialPageRoute<dynamic>(
+      return _i9.MaterialPageRoute<dynamic>(
         builder: (context) => _i6.ProfileView(key: args.key),
         settings: data,
       );
@@ -118,8 +126,18 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<SettingsViewArguments>(
         orElse: () => const SettingsViewArguments(),
       );
-      return _i8.MaterialPageRoute<dynamic>(
+      return _i9.MaterialPageRoute<dynamic>(
         builder: (context) => _i7.SettingsView(key: args.key),
+        settings: data,
+      );
+    },
+    _i8.BrowserView: (data) {
+      final args = data.getArgs<BrowserViewArguments>(
+        orElse: () => const BrowserViewArguments(),
+      );
+      return _i9.MaterialPageRoute<dynamic>(
+        builder: (context) =>
+            _i8.BrowserView(key: args.key, initialUrl: args.initialUrl),
         settings: data,
       );
     },
@@ -135,7 +153,7 @@ class StackedRouter extends _i1.RouterBase {
 class StartupViewArguments {
   const StartupViewArguments({this.key});
 
-  final _i8.Key? key;
+  final _i9.Key? key;
 
   @override
   String toString() {
@@ -157,7 +175,7 @@ class StartupViewArguments {
 class LoginViewArguments {
   const LoginViewArguments({this.key});
 
-  final _i8.Key? key;
+  final _i9.Key? key;
 
   @override
   String toString() {
@@ -179,7 +197,7 @@ class LoginViewArguments {
 class RegisterViewArguments {
   const RegisterViewArguments({this.key});
 
-  final _i8.Key? key;
+  final _i9.Key? key;
 
   @override
   String toString() {
@@ -201,7 +219,7 @@ class RegisterViewArguments {
 class HomeViewArguments {
   const HomeViewArguments({this.key});
 
-  final _i8.Key? key;
+  final _i9.Key? key;
 
   @override
   String toString() {
@@ -223,7 +241,7 @@ class HomeViewArguments {
 class ProfileViewArguments {
   const ProfileViewArguments({this.key});
 
-  final _i8.Key? key;
+  final _i9.Key? key;
 
   @override
   String toString() {
@@ -245,7 +263,7 @@ class ProfileViewArguments {
 class SettingsViewArguments {
   const SettingsViewArguments({this.key});
 
-  final _i8.Key? key;
+  final _i9.Key? key;
 
   @override
   String toString() {
@@ -264,9 +282,36 @@ class SettingsViewArguments {
   }
 }
 
-extension NavigatorStateExtension on _i9.NavigationService {
+class BrowserViewArguments {
+  const BrowserViewArguments({
+    this.key,
+    this.initialUrl,
+  });
+
+  final _i9.Key? key;
+
+  final String? initialUrl;
+
+  @override
+  String toString() {
+    return '{"key": "$key", "initialUrl": "$initialUrl"}';
+  }
+
+  @override
+  bool operator ==(covariant BrowserViewArguments other) {
+    if (identical(this, other)) return true;
+    return other.key == key && other.initialUrl == initialUrl;
+  }
+
+  @override
+  int get hashCode {
+    return key.hashCode ^ initialUrl.hashCode;
+  }
+}
+
+extension NavigatorStateExtension on _i10.NavigationService {
   Future<dynamic> navigateToStartupView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -282,7 +327,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> navigateToLoginView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -298,7 +343,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> navigateToRegisterView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -314,7 +359,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> navigateToHomeView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -330,7 +375,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> navigateToProfileView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -346,7 +391,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> navigateToSettingsView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -361,8 +406,25 @@ extension NavigatorStateExtension on _i9.NavigationService {
         transition: transition);
   }
 
+  Future<dynamic> navigateToBrowserView({
+    _i9.Key? key,
+    String? initialUrl,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return navigateTo<dynamic>(Routes.browserView,
+        arguments: BrowserViewArguments(key: key, initialUrl: initialUrl),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
   Future<dynamic> replaceWithStartupView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -378,7 +440,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> replaceWithLoginView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -394,7 +456,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> replaceWithRegisterView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -410,7 +472,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> replaceWithHomeView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -426,7 +488,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> replaceWithProfileView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -442,7 +504,7 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }
 
   Future<dynamic> replaceWithSettingsView({
-    _i8.Key? key,
+    _i9.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -451,6 +513,23 @@ extension NavigatorStateExtension on _i9.NavigationService {
   }) async {
     return replaceWith<dynamic>(Routes.settingsView,
         arguments: SettingsViewArguments(key: key),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
+  Future<dynamic> replaceWithBrowserView({
+    _i9.Key? key,
+    String? initialUrl,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return replaceWith<dynamic>(Routes.browserView,
+        arguments: BrowserViewArguments(key: key, initialUrl: initialUrl),
         id: routerId,
         preventDuplicates: preventDuplicates,
         parameters: parameters,

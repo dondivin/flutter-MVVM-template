@@ -51,6 +51,9 @@ dependencies:
   # Cloud Storage
   cloudinary: ^1.2.0
 
+  # WebView / In-App Browser
+  flutter_inappwebview: ^6.1.5
+
 dev_dependencies:
   build_runner: ^2.4.5
   flutter_test:
@@ -63,3 +66,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/browser/

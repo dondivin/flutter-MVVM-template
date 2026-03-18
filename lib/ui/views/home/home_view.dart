@@ -296,15 +296,17 @@ class _HomeContent extends StatelessWidget {
         const SizedBox(height: 12),
         Row(
           children: [
+            _QuickActionButton(
+                icon: Icons.language_rounded,
+                label: 'Browser',
+                onTap: () => viewModel.openBrowser()),
+            const SizedBox(width: 12),
             _QuickActionButton(icon: Icons.add_rounded, label: 'New', onTap: () {}),
             const SizedBox(width: 12),
             _QuickActionButton(icon: Icons.search_rounded, label: 'Search', onTap: () {}),
             const SizedBox(width: 12),
             _QuickActionButton(
                 icon: Icons.notifications_rounded, label: 'Alerts', onTap: () {}),
-            const SizedBox(width: 12),
-            _QuickActionButton(
-                icon: Icons.more_horiz_rounded, label: 'More', onTap: () {}),
           ],
         ),
       ],

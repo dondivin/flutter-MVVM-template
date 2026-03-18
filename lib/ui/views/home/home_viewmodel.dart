@@ -1,5 +1,6 @@
 import 'package:stacked/stacked.dart';
 import 'package:template_project/app/app.locator.dart';
+import 'package:template_project/app/app.router.dart';
 import 'package:template_project/ui/common/base_viewmodel.dart';
 import 'package:template_project/ui/common/model/user_model.dart';
 import 'package:template_project/ui/services/connectivity_service.dart';
@@ -57,5 +58,9 @@ class HomeViewModel extends AppBaseViewModel {
   void removeTag(String tag) {
     _tags.remove(tag);
     rebuildUi();
+  }
+
+  void openBrowser({String? url}) {
+    navigationService.navigateToBrowserView(initialUrl: url);
   }
 }

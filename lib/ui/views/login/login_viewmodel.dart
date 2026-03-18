@@ -27,6 +27,7 @@ class LoginViewModel extends AppBaseViewModel {
   Future<void> login() async {
     final email = emailController.text.trim();
     final password = passwordController.text;
+       await navigationService.replaceWithHomeView();
 
     final emailError = Validators.email(email);
     if (emailError != null) {

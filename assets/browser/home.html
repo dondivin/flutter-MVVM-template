@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>New Tab</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #1A1B1E;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+  .search-container {
+    max-width: 560px;
+    margin: 40px auto 36px;
+    text-align: center;
+  }
+  .search-container h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .search-box {
+    display: flex;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: rgba(150,0,255,0.6);
+    background: rgba(255,255,255,0.1);
+  }
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 14px 20px;
+    font-size: 15px;
+    color: #fff;
+  }
+  .search-box input::placeholder { color: rgba(255,255,255,0.35); }
+  .search-box button {
+    background: #9600FF;
+    border: none;
+    padding: 14px 20px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .search-box button:active { background: #7a00d4; }
+
+  .section { max-width: 560px; margin: 0 auto 28px; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 14px;
+  }
+
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 12px;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .tile:active { transform: scale(0.95); }
+  .tile:hover { background: rgba(255,255,255,0.1); }
+  .tile-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(150,0,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .tile-icon img {
+    width: 24px; height: 24px;
+    object-fit: contain;
+  }
+  .tile-icon .fallback {
+    font-size: 18px;
+    font-weight: 700;
+    color: #9600FF;
+  }
+  .tile-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 24px;
+    color: rgba(255,255,255,0.25);
+    font-size: 13px;
+  }
+  .empty-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+
+<div class="search-container">
+  <h1>Search the web</h1>
+  <form class="search-box" onsubmit="doSearch(event)">
+    <input id="searchInput" type="text" placeholder="Search Google or enter URL" autocomplete="off">
+    <button type="submit">&#x1F50D;</button>
+  </form>
+</div>
+
+<div class="section" id="bookmarksSection" style="display:none;">
+  <div class="section-title">Shortcuts</div>
+  <div class="tile-grid" id="bookmarksGrid"></div>
+</div>
+
+<div class="section" id="recentSection" style="display:none;">
+  <div class="section-title">Recently Visited</div>
+  <div class="tile-grid" id="recentGrid"></div>
+</div>
+
+<div class="section" id="emptyState">
+  <div class="empty-state">
+    <div class="empty-icon">&#x1F310;</div>
+    <p>Start browsing to see your recent sites and bookmarks here.</p>
+  </div>
+</div>
+
+<script>
+function doSearch(e) {
+  e.preventDefault();
+  var q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  window.flutter_inappwebview.callHandler('onSearch', q);
+}
+
+function navigateTo(url) {
+  window.flutter_inappwebview.callHandler('onNavigate', url);
+}
+
+function getInitial(url) {
+  try {
+    var host = new URL(url).hostname.replace('www.', '');
+    return host.charAt(0).toUpperCase();
+  } catch(e) { return '?'; }
+}
+
+function getHost(url) {
+  try { return new URL(url).hostname.replace('www.', ''); }
+  catch(e) { return url; }
+}
+
+function getFaviconUrl(url) {
+  try {
+    var u = new URL(url);
+    return u.origin + '/favicon.ico';
+  } catch(e) { return ''; }
+}
+
+function escapeHtml(str) {
+  var div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function createTile(url, label) {
+  var tile = document.createElement('div');
+  tile.className = 'tile';
+  tile.onclick = function() { navigateTo(url); };
+
+  var iconDiv = document.createElement('div');
+  iconDiv.className = 'tile-icon';
+
+  var img = document.createElement('img');
+  img.src = getFaviconUrl(url);
+  img.onerror = function() {
+    iconDiv.innerHTML = '<span class="fallback">' + escapeHtml(getInitial(url)) + '</span>';
+  };
+  iconDiv.appendChild(img);
+
+  var labelDiv = document.createElement('div');
+  labelDiv.className = 'tile-label';
+  labelDiv.textContent = label || getHost(url);
+
+  tile.appendChild(iconDiv);
+  tile.appendChild(labelDiv);
+  return tile;
+}
+
+window.addEventListener('flutterInAppWebViewPlatformReady', function() {
+  window.flutter_inappwebview.callHandler('getHomeData').then(function(data) {
+    if (!data) return;
+    var hasContent = false;
+
+    var bookmarks = data.bookmarks || [];
+    if (bookmarks.length > 0) {
+      hasContent = true;
+      document.getElementById('bookmarksSection').style.display = 'block';
+      var grid = document.getElementById('bookmarksGrid');
+      bookmarks.slice(0, 8).forEach(function(b) {
+        grid.appendChild(createTile(b.url, b.title));
+      });
+    }
+
+    var history = data.history || [];
+    if (history.length > 0) {
+      hasContent = true;
+      document.getElementById('recentSection').style.display = 'block';
+      var grid = document.getElementById('recentGrid');
+      history.slice(0, 8).forEach(function(h) {
+        grid.appendChild(createTile(h.url, h.title));
+      });
+    }
+
+    if (hasContent) {
+      document.getElementById('emptyState').style.display = 'none';
+    }
+  });
+});
+</script>
+
+</body>
+</html>

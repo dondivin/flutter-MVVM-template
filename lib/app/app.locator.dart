@@ -15,6 +15,7 @@ import 'package:stacked_shared/stacked_shared.dart';
 
 import '../ui/services/app_settings_service.dart';
 import '../ui/services/authentication_service.dart';
+import '../ui/services/browser_service.dart';
 import '../ui/services/connectivity_service.dart';
 import '../ui/services/firestore_service.dart';
 import '../ui/services/http_service.dart';
@@ -51,4 +52,5 @@ Future<void> setupLocator(
   locator.registerLazySingleton(() => MediaUploadService());
   locator.registerLazySingleton(() => PermissionService());
   locator.registerLazySingleton(() => LoadingService());
+  locator.registerLazySingleton(() => BrowserService());
 }
