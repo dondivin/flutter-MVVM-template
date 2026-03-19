@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:media_kit/media_kit.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
 import 'package:template_project/app/app.bottomsheets.dart';
@@ -23,6 +26,7 @@ import 'package:template_project/ui/services/user_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  MediaKit.ensureInitialized();
 
   EnvironmentService.initialize(Environment.dev);
   ErrorService.initialize();
@@ -239,68 +243,146 @@ class _GlobalConnectivityBanner extends StatefulWidget {
 class _GlobalConnectivityBannerState extends State<_GlobalConnectivityBanner> {
   final _connectivity = locator<ConnectivityService>();
 
+  bool _showing = false;
+  Timer? _autoHideTimer;
+
   @override
   void initState() {
     super.initState();
-    _connectivity.addListener(_rebuild);
+    _connectivity.addListener(_onConnectivityChanged);
+    if (!_connectivity.isOnline) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _show());
+    }
   }
 
   @override
   void dispose() {
-    _connectivity.removeListener(_rebuild);
+    _autoHideTimer?.cancel();
+    _connectivity.removeListener(_onConnectivityChanged);
     super.dispose();
   }
 
-  void _rebuild() {
-    if (mounted) setState(() {});
+  void _onConnectivityChanged() {
+    if (!mounted) return;
+    if (!_connectivity.isOnline) {
+      _autoHideTimer?.cancel();
+      setState(() => _showing = true);
+      _autoHideTimer = Timer(const Duration(seconds: 5), () {
+        if (mounted) _hide();
+      });
+    } else {
+      _hide();
+    }
+  }
+
+  void _show() {
+    _autoHideTimer?.cancel();
+    if (!_showing) setState(() => _showing = true);
+    _autoHideTimer = Timer(const Duration(seconds: 5), () {
+      if (mounted) _hide();
+    });
+  }
+
+  void _hide() {
+    _autoHideTimer?.cancel();
+    if (_showing && mounted) setState(() => _showing = false);
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 300),
-      child: _connectivity.isOnline
-          ? const SizedBox.shrink()
-          : SafeArea(
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 4),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.red.shade700,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
+    return IgnorePointer(
+      ignoring: !_showing,
+      child: AnimatedOpacity(
+        opacity: _showing ? 1.0 : 0.0,
+        duration: const Duration(milliseconds: 300),
+        child: AnimatedSlide(
+          offset: _showing ? Offset.zero : const Offset(0, -1.5),
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeOutCubic,
+          child: SafeArea(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                width: double.infinity,
+                margin: const EdgeInsets.symmetric(
+                    horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.red.shade800,
+                      Colors.red.shade600,
                     ],
                   ),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.wifi_off_rounded,
-                          color: Colors.white, size: 18),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          'No internet connection',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.red.shade900.withOpacity(0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.15),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.wifi_off_rounded,
+                          color: Colors.white, size: 16),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'No internet connection',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
+                          SizedBox(height: 2),
+                          Text(
+                            'Check your network and try again',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: _hide,
+                      behavior: HitTestBehavior.opaque,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.15),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.close_rounded,
+                              color: Colors.white, size: 14),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
+          ),
+        ),
+      ),
     );
   }
 }

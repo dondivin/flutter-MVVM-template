@@ -26,6 +26,9 @@ import '../ui/services/permission_service.dart';
 import '../ui/services/session_service.dart';
 import '../ui/services/shared_preferences_service.dart';
 import '../ui/services/theme_service.dart';
+import '../ui/services/tv_channels_service.dart';
+import '../ui/services/football_api_service.dart';
+import '../ui/services/tmdb_service.dart';
 
 final locator = StackedLocator.instance;
 
@@ -53,4 +56,7 @@ Future<void> setupLocator(
   locator.registerLazySingleton(() => PermissionService());
   locator.registerLazySingleton(() => LoadingService());
   locator.registerLazySingleton(() => BrowserService());
+  locator.registerLazySingleton(() => TvChannelsService());
+  locator.registerLazySingleton(() => FootballApiService());
+  locator.registerLazySingleton(() => TmdbService());
 }

@@ -22,7 +22,11 @@ import 'package:template_project/ui/views/register/register_view.dart';
 import 'package:template_project/ui/views/settings/settings_view.dart';
 import 'package:template_project/ui/views/startup/startup_view.dart';
 import 'package:template_project/ui/views/browser/browser_view.dart';
+import 'package:template_project/ui/views/watch/watch_view.dart';
 import 'package:template_project/ui/services/browser_service.dart';
+import 'package:template_project/ui/services/football_api_service.dart';
+import 'package:template_project/ui/services/tmdb_service.dart';
+import 'package:template_project/ui/services/tv_channels_service.dart';
 // @stacked-import
 
 @StackedApp(
@@ -31,6 +35,7 @@ import 'package:template_project/ui/services/browser_service.dart';
     MaterialRoute(page: LoginView),
     MaterialRoute(page: RegisterView),
     MaterialRoute(page: HomeView),
+    MaterialRoute(page: WatchView),
     MaterialRoute(page: ProfileView),
     MaterialRoute(page: SettingsView),
     MaterialRoute(page: BrowserView),
@@ -58,6 +63,9 @@ import 'package:template_project/ui/services/browser_service.dart';
     LazySingleton(classType: PermissionService),
     LazySingleton(classType: LoadingService),
     LazySingleton(classType: BrowserService),
+    LazySingleton(classType: TvChannelsService),
+    LazySingleton(classType: FootballApiService),
+    LazySingleton(classType: TmdbService),
   ],
   bottomsheets: [
     StackedBottomsheet(classType: NoticeSheet),

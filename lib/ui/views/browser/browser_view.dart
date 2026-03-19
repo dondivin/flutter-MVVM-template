@@ -53,7 +53,7 @@ class BrowserView extends StackedView<BrowserViewModel> {
                   : const SizedBox.shrink(),
             ),
 
-            // WebView stays mounted; tab drawer overlays it
+            // WebView stays mounted; home/error/tab-drawer overlay it
             Expanded(
               child: Stack(
                 children: [
@@ -64,6 +64,28 @@ class BrowserView extends StackedView<BrowserViewModel> {
                     maintainSize: true,
                     child: _WebViewStack(viewModel: viewModel),
                   ),
+                  if (!viewModel.showTabDrawer &&
+                      viewModel.isActiveTabHome)
+                    Positioned.fill(
+                      child: _HomePageWidget(
+                        viewModel: viewModel,
+                        theme: theme,
+                        neuTheme: neuTheme,
+                      ),
+                    ),
+                  if (!viewModel.showTabDrawer &&
+                      !viewModel.isActiveTabHome &&
+                      viewModel.activeTab != null &&
+                      viewModel.isErrorLoading(viewModel.activeTab!.id))
+                    Positioned.fill(
+                      child: _ErrorPageWidget(
+                        errorInfo: viewModel
+                            .getErrorInfo(viewModel.activeTab!.id)!,
+                        onRetry: viewModel.retryFailedUrl,
+                        neuTheme: neuTheme,
+                        theme: theme,
+                      ),
+                    ),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     switchInCurve: Curves.easeOutCubic,
@@ -1275,6 +1297,525 @@ class _CookiesSheetState extends State<_CookiesSheet> {
                   ),
           ),
       ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+//  Native Home Page Widget
+// ─────────────────────────────────────────────
+
+class _HomePageWidget extends StatefulWidget {
+  final BrowserViewModel viewModel;
+  final ThemeData theme;
+  final NeumorphicThemeData neuTheme;
+
+  const _HomePageWidget({
+    required this.viewModel,
+    required this.theme,
+    required this.neuTheme,
+  });
+
+  @override
+  State<_HomePageWidget> createState() => _HomePageWidgetState();
+}
+
+class _HomePageWidgetState extends State<_HomePageWidget> {
+  late TextEditingController _searchController;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _onSearch(String query) {
+    final q = query.trim();
+    if (q.isEmpty) return;
+    _searchController.clear();
+    widget.viewModel.loadUrl(q);
+  }
+
+  void _showAddShortcutDialog() {
+    final nameCtrl = TextEditingController();
+    final urlCtrl = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        final theme = widget.theme;
+        return AlertDialog(
+          backgroundColor: widget.neuTheme.baseColor,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Text('Add Shortcut',
+              style: TextStyle(
+                  color: theme.textTheme.bodyLarge?.color,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameCtrl,
+                decoration: InputDecoration(
+                  hintText: 'Name',
+                  hintStyle: TextStyle(color: theme.hintColor),
+                  filled: true,
+                  fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 12),
+                ),
+                style: TextStyle(color: theme.textTheme.bodyMedium?.color),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: urlCtrl,
+                decoration: InputDecoration(
+                  hintText: 'URL (e.g. google.com)',
+                  hintStyle: TextStyle(color: theme.hintColor),
+                  filled: true,
+                  fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 12),
+                ),
+                style: TextStyle(color: theme.textTheme.bodyMedium?.color),
+                keyboardType: TextInputType.url,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text('Cancel',
+                  style: TextStyle(color: theme.hintColor)),
+            ),
+            TextButton(
+              onPressed: () {
+                var url = urlCtrl.text.trim();
+                final name = nameCtrl.text.trim();
+                if (url.isEmpty) return;
+                if (!url.startsWith('http://') &&
+                    !url.startsWith('https://')) {
+                  url = 'https://$url';
+                }
+                widget.viewModel.addManualBookmark(
+                    url, name.isEmpty ? url : name);
+                Navigator.pop(ctx);
+              },
+              child: Text('Add',
+                  style: TextStyle(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w700)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  String _faviconUrl(String url) {
+    try {
+      final uri = Uri.parse(url);
+      return '${uri.scheme}://${uri.host}/favicon.ico';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  String _hostInitial(String url) {
+    try {
+      final host = Uri.parse(url).host.replaceAll('www.', '');
+      return host.isNotEmpty ? host[0].toUpperCase() : '?';
+    } catch (_) {
+      return '?';
+    }
+  }
+
+  String _hostLabel(String url) {
+    try {
+      return Uri.parse(url).host.replaceAll('www.', '');
+    } catch (_) {
+      return url;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = widget.theme;
+    final bookmarks = widget.viewModel.bookmarks;
+    final history = widget.viewModel.history;
+
+    return ColoredBox(
+      color: widget.neuTheme.baseColor,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Search bar
+            Center(
+              child: Text(
+                'Search the web',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: theme.textTheme.bodyLarge?.color,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Neumorphic(
+              style: NeumorphicStyle(
+                depth: -3,
+                intensity: 0.7,
+                boxShape: NeumorphicBoxShape.roundRect(
+                    BorderRadius.circular(24)),
+              ),
+              child: TextField(
+                controller: _searchController,
+                onSubmitted: _onSearch,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: theme.textTheme.bodyMedium?.color,
+                ),
+                decoration: InputDecoration(
+                  hintText: 'Search Google or enter URL',
+                  hintStyle:
+                      TextStyle(color: theme.hintColor, fontSize: 15),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20, vertical: 14),
+                  border: InputBorder.none,
+                  isDense: true,
+                  suffixIcon: IconButton(
+                    icon: Icon(Icons.search,
+                        color: theme.colorScheme.primary),
+                    onPressed: () =>
+                        _onSearch(_searchController.text),
+                  ),
+                ),
+                keyboardType: TextInputType.url,
+                textInputAction: TextInputAction.go,
+              ),
+            ),
+
+            const SizedBox(height: 28),
+
+            // Shortcuts / Bookmarks
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'SHORTCUTS',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 1,
+                    color: theme.hintColor,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: _showAddShortcutDialog,
+                  child: Icon(Icons.add_circle_outline,
+                      size: 20, color: theme.colorScheme.primary),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+
+            if (bookmarks.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Center(
+                  child: Column(
+                    children: [
+                      Icon(Icons.bookmark_border_rounded,
+                          size: 36,
+                          color: theme.hintColor.withOpacity(0.3)),
+                      const SizedBox(height: 8),
+                      Text(
+                        'No shortcuts yet. Tap + to add one.',
+                        style: TextStyle(
+                            fontSize: 13, color: theme.hintColor),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final bookmark in bookmarks)
+                    _ShortcutTile(
+                      url: bookmark.url,
+                      label: bookmark.title.isNotEmpty
+                          ? bookmark.title
+                          : _hostLabel(bookmark.url),
+                      faviconUrl: _faviconUrl(bookmark.url),
+                      initial: _hostInitial(bookmark.url),
+                      theme: theme,
+                      neuTheme: widget.neuTheme,
+                      onTap: () =>
+                          widget.viewModel.loadUrl(bookmark.url),
+                      onLongPress: () =>
+                          widget.viewModel.removeBookmarkByUrl(
+                              bookmark.url),
+                    ),
+                  _AddTile(
+                    theme: theme,
+                    neuTheme: widget.neuTheme,
+                    onTap: _showAddShortcutDialog,
+                  ),
+                ],
+              ),
+
+            const SizedBox(height: 28),
+
+            // Recent history
+            if (history.isNotEmpty) ...[
+              Text(
+                'RECENTLY VISITED',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1,
+                  color: theme.hintColor,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final entry in history.take(8))
+                    _ShortcutTile(
+                      url: entry.url,
+                      label: entry.title.isNotEmpty
+                          ? entry.title
+                          : _hostLabel(entry.url),
+                      faviconUrl: _faviconUrl(entry.url),
+                      initial: _hostInitial(entry.url),
+                      theme: theme,
+                      neuTheme: widget.neuTheme,
+                      onTap: () =>
+                          widget.viewModel.loadUrl(entry.url),
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShortcutTile extends StatelessWidget {
+  final String url;
+  final String label;
+  final String faviconUrl;
+  final String initial;
+  final ThemeData theme;
+  final NeumorphicThemeData neuTheme;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  const _ShortcutTile({
+    required this.url,
+    required this.label,
+    required this.faviconUrl,
+    required this.initial,
+    required this.theme,
+    required this.neuTheme,
+    required this.onTap,
+    this.onLongPress,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      child: SizedBox(
+        width: 76,
+        child: Column(
+          children: [
+            Neumorphic(
+              style: NeumorphicStyle(
+                depth: 3,
+                intensity: 0.6,
+                boxShape: NeumorphicBoxShape.roundRect(
+                    BorderRadius.circular(14)),
+              ),
+              padding: const EdgeInsets.all(14),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: Image.network(
+                  faviconUrl,
+                  width: 24,
+                  height: 24,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => Text(
+                    initial,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: TextStyle(fontSize: 11, color: theme.hintColor),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AddTile extends StatelessWidget {
+  final ThemeData theme;
+  final NeumorphicThemeData neuTheme;
+  final VoidCallback onTap;
+
+  const _AddTile({
+    required this.theme,
+    required this.neuTheme,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: SizedBox(
+        width: 76,
+        child: Column(
+          children: [
+            Neumorphic(
+              style: NeumorphicStyle(
+                depth: 3,
+                intensity: 0.6,
+                boxShape: NeumorphicBoxShape.roundRect(
+                    BorderRadius.circular(14)),
+              ),
+              padding: const EdgeInsets.all(14),
+              child: Icon(
+                Icons.add_rounded,
+                size: 24,
+                color: theme.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Add',
+              style: TextStyle(fontSize: 11, color: theme.hintColor),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+//  Native Error Page Widget
+// ─────────────────────────────────────────────
+
+class _ErrorPageWidget extends StatelessWidget {
+  final ({String icon, String title, String desc}) errorInfo;
+  final VoidCallback onRetry;
+  final NeumorphicThemeData neuTheme;
+  final ThemeData theme;
+
+  const _ErrorPageWidget({
+    required this.errorInfo,
+    required this.onRetry,
+    required this.neuTheme,
+    required this.theme,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: neuTheme.baseColor,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 40),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                errorInfo.icon,
+                style: const TextStyle(fontSize: 56),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                errorInfo.title,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: theme.textTheme.bodyLarge?.color,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 10),
+              Text(
+                errorInfo.desc,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: theme.hintColor,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 28),
+              NeumorphicButton(
+                onPressed: onRetry,
+                style: NeumorphicStyle(
+                  depth: 4,
+                  intensity: 0.6,
+                  boxShape: NeumorphicBoxShape.roundRect(
+                      BorderRadius.circular(14)),
+                ),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 32, vertical: 14),
+                child: Text(
+                  'Try Again',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

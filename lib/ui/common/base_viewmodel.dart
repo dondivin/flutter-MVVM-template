@@ -40,15 +40,17 @@ abstract class AppBaseViewModel extends ReactiveViewModel {
     }
   }
 
-  /// Check connectivity before running an operation
+  /// Check connectivity before running an operation.
+  /// Shows the offline banner if no connection; otherwise delegates to [runSafe].
   Future<T?> runOnline<T>(
     Future<T> Function() operation, {
-    String offlineMessage = 'No internet connection',
+    String? errorMessage,
+    bool showError = true,
   }) async {
     if (!isOnline) {
-      SnackbarHelper.warning(offlineMessage);
+      connectivityService.forceOfflineNotify();
       return null;
     }
-    return runSafe(operation);
+    return runSafe(operation, errorMessage: errorMessage, showError: showError);
   }
 }

@@ -11,6 +11,7 @@ import 'package:template_project/ui/common/components/tween_animation_wrapper.da
 import 'package:template_project/ui/views/home/home_viewmodel.dart';
 import 'package:template_project/ui/views/profile/profile_view.dart';
 import 'package:template_project/ui/views/settings/settings_view.dart';
+import 'package:template_project/ui/views/watch/watch_view.dart';
 
 class HomeView extends StackedView<HomeViewModel> {
   const HomeView({super.key});
@@ -20,11 +21,13 @@ class HomeView extends StackedView<HomeViewModel> {
     return NeumorphicScaffold(
       items: const [
         NeumorphicNavItem(icon: Icons.home_rounded, label: 'Home'),
+        NeumorphicNavItem(icon: Icons.live_tv_rounded, label: 'Watch'),
         NeumorphicNavItem(icon: Icons.person_rounded, label: 'Profile'),
         NeumorphicNavItem(icon: Icons.settings_rounded, label: 'Settings'),
       ],
       views: [
         _HomeContent(viewModel: viewModel),
+        const WatchView(),
         const ProfileView(),
         const SettingsView(),
       ],
@@ -91,15 +94,15 @@ class _HomeContent extends StatelessWidget {
   }
 
   Widget _buildSkeleton() {
-    return Padding(
-      padding: const EdgeInsets.all(20),
+    return const SingleChildScrollView(
+      padding: EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -109,12 +112,12 @@ class _HomeContent extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
-              const SkeletonCircle(size: 44),
+              SizedBox(width: 12),
+              SkeletonCircle(size: 44),
             ],
           ),
-          const SizedBox(height: 24),
-          const Row(
+          SizedBox(height: 24),
+          Row(
             children: [
               SkeletonLine(width: 70, height: 28, borderRadius: 14),
               SizedBox(width: 8),
@@ -123,12 +126,12 @@ class _HomeContent extends StatelessWidget {
               SkeletonLine(width: 90, height: 28, borderRadius: 14),
             ],
           ),
-          const SizedBox(height: 24),
-          const SkeletonCard(height: 140),
-          const SizedBox(height: 12),
-          const SkeletonCard(height: 140),
-          const SizedBox(height: 24),
-          const SkeletonLine(width: double.infinity, height: 60, borderRadius: 12),
+          SizedBox(height: 24),
+          SkeletonCard(height: 140),
+          SizedBox(height: 12),
+          SkeletonCard(height: 140),
+          SizedBox(height: 24),
+          SkeletonLine(width: double.infinity, height: 60, borderRadius: 12),
         ],
       ),
     );

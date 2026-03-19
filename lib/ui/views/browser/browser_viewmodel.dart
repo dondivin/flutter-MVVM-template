@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:stacked/stacked.dart';
 import 'package:template_project/app/app.locator.dart';
@@ -29,8 +28,15 @@ class BrowserViewModel extends AppBaseViewModel {
   String get findQuery => _findQuery;
 
   final Map<String, String> _failedUrls = {};
-  final Set<String> _errorLoadingTabs = {};
-  bool isErrorLoading(String tabId) => _errorLoadingTabs.contains(tabId);
+  final Map<String, ({String icon, String title, String desc})> _tabErrors = {};
+
+  bool get isActiveTabHome =>
+      activeTab?.url == BrowserService.homePageUrl;
+
+  bool isErrorLoading(String tabId) => _tabErrors.containsKey(tabId);
+
+  ({String icon, String title, String desc})? getErrorInfo(String tabId) =>
+      _tabErrors[tabId];
 
   @override
   List<ListenableServiceMixin> get listenableServices => [
@@ -57,6 +63,10 @@ class BrowserViewModel extends AppBaseViewModel {
   }
 
   void closeTab(int index) {
+    if (index >= 0 && index < tabs.length) {
+      _tabErrors.remove(tabs[index].id);
+      _failedUrls.remove(tabs[index].id);
+    }
     _browserService.closeTab(index);
     if (tabs.isEmpty) addTab();
   }
@@ -80,69 +90,45 @@ class BrowserViewModel extends AppBaseViewModel {
   void onWebViewCreated(InAppWebViewController controller, String tabId) {
     _browserService.updateTab(
         tabId, (tab) => tab.copyWith(controller: controller));
-
-    controller.addJavaScriptHandler(
-      handlerName: 'getHomeData',
-      callback: (args) => _browserService.getHomePageData(),
-    );
-    controller.addJavaScriptHandler(
-      handlerName: 'onSearch',
-      callback: (args) {
-        if (args.isNotEmpty) loadUrl(args[0].toString());
-      },
-    );
-    controller.addJavaScriptHandler(
-      handlerName: 'onNavigate',
-      callback: (args) {
-        if (args.isNotEmpty) loadUrl(args[0].toString());
-      },
-    );
-    controller.addJavaScriptHandler(
-      handlerName: 'onRetry',
-      callback: (args) {
-        final url = _failedUrls.remove(tabId);
-        if (url != null) {
-          controller.loadUrl(urlRequest: URLRequest(url: WebUri(url)));
-        }
-      },
-    );
-
-    final tab = _browserService.tabs.firstWhere(
-      (t) => t.id == tabId,
-      orElse: () => const BrowserTab(id: ''),
-    );
-    if (tab.url == BrowserService.homePageUrl) {
-      _loadHomePage(controller);
-    }
   }
 
-  Future<void> _loadHomePage(InAppWebViewController controller) async {
-    final html = await rootBundle.loadString('assets/browser/home.html');
-    await controller.loadData(
-      data: html,
-      baseUrl: WebUri(BrowserService.homePageUrl),
-      historyUrl: WebUri(BrowserService.homePageUrl),
-    );
+  /// Don't let about:blank overwrite about:home in the tab URL.
+  String? _resolveUrl(String tabId, WebUri? url) {
+    final raw = url?.toString();
+    if (raw == null || raw == 'about:blank') {
+      final current = _browserService.tabs
+          .firstWhere((t) => t.id == tabId,
+              orElse: () => const BrowserTab(id: ''))
+          .url;
+      if (current == BrowserService.homePageUrl) return null;
+    }
+    return raw;
   }
 
   void onLoadStart(String tabId, WebUri? url) {
+    _tabErrors.remove(tabId);
+    final resolved = _resolveUrl(tabId, url);
     _browserService.updateTab(
       tabId,
       (tab) => tab.copyWith(
-        url: url?.toString() ?? tab.url,
+        url: resolved ?? tab.url,
         isLoading: true,
       ),
     );
   }
 
   Future<void> onLoadStop(String tabId, WebUri? url) async {
-    _errorLoadingTabs.remove(tabId);
+    // Don't touch _tabErrors here. Errors are only cleared by:
+    // - onLoadStart (new navigation begins)
+    // - retryFailedUrl (user taps retry)
 
     final tab = _browserService.tabs.firstWhere(
       (t) => t.id == tabId,
       orElse: () => const BrowserTab(id: ''),
     );
     if (tab.id.isEmpty) return;
+
+    final resolved = _resolveUrl(tabId, url);
 
     final controller = tab.controller;
     final canGoBack = await controller?.canGoBack() ?? false;
@@ -152,7 +138,7 @@ class BrowserViewModel extends AppBaseViewModel {
     _browserService.updateTab(
       tabId,
       (t) => t.copyWith(
-        url: url?.toString() ?? t.url,
+        url: resolved ?? t.url,
         title: title.isNotEmpty ? title : t.title,
         isLoading: false,
         progress: 100,
@@ -161,11 +147,13 @@ class BrowserViewModel extends AppBaseViewModel {
       ),
     );
 
-    if (url != null && title.isNotEmpty) {
-      _browserService.addHistoryEntry(url.toString(), title);
+    if (resolved != null && title.isNotEmpty && !_tabErrors.containsKey(tabId)) {
+      _browserService.addHistoryEntry(resolved, title);
     }
 
-    await _browserService.captureTabScreenshot(tabId);
+    if (!_tabErrors.containsKey(tabId)) {
+      await _browserService.captureTabScreenshot(tabId);
+    }
   }
 
   void onProgressChanged(String tabId, int progress) {
@@ -182,6 +170,7 @@ class BrowserViewModel extends AppBaseViewModel {
     );
     if (tab.id.isEmpty) return;
 
+    final resolved = _resolveUrl(tabId, url);
     final controller = tab.controller;
     final canGoBack = await controller?.canGoBack() ?? false;
     final canGoForward = await controller?.canGoForward() ?? false;
@@ -189,7 +178,7 @@ class BrowserViewModel extends AppBaseViewModel {
     _browserService.updateTab(
       tabId,
       (t) => t.copyWith(
-        url: url?.toString() ?? t.url,
+        url: resolved ?? t.url,
         canGoBack: canGoBack,
         canGoForward: canGoForward,
       ),
@@ -198,24 +187,6 @@ class BrowserViewModel extends AppBaseViewModel {
 
   // ── Error Handling ──
 
-  Future<void> _loadErrorPage(
-    InAppWebViewController controller,
-    String icon,
-    String title,
-    String description,
-  ) async {
-    var html = await rootBundle.loadString('assets/browser/error.html');
-    html = html
-        .replaceAll('{{ERROR_ICON}}', icon)
-        .replaceAll('{{ERROR_TITLE}}', title)
-        .replaceAll('{{ERROR_DESC}}', description);
-    await controller.loadData(
-      data: html,
-      baseUrl: WebUri('about:error'),
-      historyUrl: WebUri('about:error'),
-    );
-  }
-
   static const _internalSchemes = ['about:home', 'about:error', 'about:blank'];
 
   bool _isInternalUrl(String? url) {
@@ -223,36 +194,26 @@ class BrowserViewModel extends AppBaseViewModel {
     return _internalSchemes.any((s) => url.startsWith(s));
   }
 
-  Future<void> onReceivedError(
+  void onReceivedError(
     String tabId,
     WebResourceRequest request,
     WebResourceError error,
-  ) async {
+  ) {
     if (request.isForMainFrame == false) return;
     final failedUrl = request.url?.toString();
     if (_isInternalUrl(failedUrl)) return;
     if (failedUrl != null) _failedUrls[tabId] = failedUrl;
 
-    _errorLoadingTabs.add(tabId);
+    _tabErrors[tabId] = _mapWebResourceError(error.type);
+    _browserService.updateTab(tabId, (t) => t.copyWith(isLoading: false));
     rebuildUi();
-
-    final mapped = _mapWebResourceError(error.type);
-    final tab = _browserService.tabs.firstWhere(
-      (t) => t.id == tabId,
-      orElse: () => const BrowserTab(id: ''),
-    );
-    final ctrl = tab.controller;
-    if (ctrl != null) {
-      await _loadErrorPage(ctrl, mapped.icon, mapped.title, mapped.desc);
-      _browserService.updateTab(tabId, (t) => t.copyWith(isLoading: false));
-    }
   }
 
-  Future<void> onReceivedHttpError(
+  void onReceivedHttpError(
     String tabId,
     WebResourceRequest request,
     WebResourceResponse response,
-  ) async {
+  ) {
     if (request.isForMainFrame == false) return;
     final failedUrl = request.url?.toString();
     if (_isInternalUrl(failedUrl)) return;
@@ -261,18 +222,21 @@ class BrowserViewModel extends AppBaseViewModel {
 
     if (failedUrl != null) _failedUrls[tabId] = failedUrl;
 
-    _errorLoadingTabs.add(tabId);
+    _tabErrors[tabId] = _mapHttpError(statusCode);
+    _browserService.updateTab(tabId, (t) => t.copyWith(isLoading: false));
     rebuildUi();
+  }
 
-    final mapped = _mapHttpError(statusCode);
-    final tab = _browserService.tabs.firstWhere(
-      (t) => t.id == tabId,
-      orElse: () => const BrowserTab(id: ''),
-    );
-    final ctrl = tab.controller;
-    if (ctrl != null) {
-      await _loadErrorPage(ctrl, mapped.icon, mapped.title, mapped.desc);
-      _browserService.updateTab(tabId, (t) => t.copyWith(isLoading: false));
+  void retryFailedUrl() {
+    if (activeTab == null) return;
+    final tabId = activeTab!.id;
+    final url = _failedUrls.remove(tabId);
+    // _tabErrors.remove(tabId);
+    _browserService.updateTab(tabId, (t) => t.copyWith(isLoading: true));
+    rebuildUi();
+    if (url != null) {
+      activeTab!.controller
+          ?.loadUrl(urlRequest: URLRequest(url: WebUri(url)));
     }
   }
 
@@ -376,15 +340,15 @@ class BrowserViewModel extends AppBaseViewModel {
   Future<void> stopLoading() => _browserService.stopLoading();
   Future<void> loadUrl(String url) => _browserService.loadUrl(url);
 
-  Future<void> goHome() async {
-    final controller = activeTab?.controller;
-    if (controller == null) return;
-    await _loadHomePage(controller);
+  void goHome() {
+    if (activeTab == null) return;
+    _tabErrors.remove(activeTab!.id);
     _browserService.updateTab(
       activeTab!.id,
       (tab) => tab.copyWith(
           url: BrowserService.homePageUrl, title: 'Home'),
     );
+    rebuildUi();
   }
 
   // ── Bookmarks ──
@@ -397,6 +361,16 @@ class BrowserViewModel extends AppBaseViewModel {
     } else {
       _browserService.addBookmark(tab.url, tab.title);
     }
+  }
+
+  void addManualBookmark(String url, String title) {
+    _browserService.addBookmark(url, title);
+    rebuildUi();
+  }
+
+  void removeBookmarkByUrl(String url) {
+    _browserService.removeBookmark(url);
+    rebuildUi();
   }
 
   bool get isCurrentPageBookmarked =>

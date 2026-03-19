@@ -17,6 +17,21 @@ A production-ready Flutter project template built on **Stacked architecture** (M
 - Local push notifications
 - Platform permission handling
 - Form validators and skeleton loaders
+- **Watch** – TV channels, Football (live/scheduled), and Movies with search and filters
+
+---
+
+## Watch (TV, Football, Movies)
+
+From **Home**, tap the **Watch** tab to open three sub-tabs:
+
+| Tab | Data source | Config |
+|-----|-------------|--------|
+| **TV** | Your M3U→JSON backend or mock channels | Set `baseApiUrl` in `EnvironmentConfig` to your API; `GET /api/channels?q=&category=` |
+| **Football** | SportSRC (or mock) | Set `baseApiUrl` for SportSRC v2 API; otherwise mock matches are shown |
+| **Movies** | TMDB (or mock) | Set `tmdbApiKey` in `EnvironmentConfig` (get a free key at [themoviedb.org](https://www.themoviedb.org/settings/api)); otherwise mock movies |
+
+Each screen has a **search bar** and **filters**. TV/Football streams and movie trailers open in the in-app **Browser** (WebView).
 
 ---
 
@@ -39,7 +54,7 @@ Every ViewModel extends `AppBaseViewModel`, which provides:
 
 ---
 
-## Services (16)
+## Services (19)
 
 | Service | Purpose |
 |---|---|
@@ -59,6 +74,9 @@ Every ViewModel extends `AppBaseViewModel`, which provides:
 | `EnvironmentService` | Static env config (dev/staging/prod) with per-env API URLs, Cloudinary keys, logging |
 | `ErrorService` | Global Flutter/platform error handler, user-friendly message mapping |
 | `LoggerService` | Leveled logging (debug/info/warning/error) with tags, debug-only output |
+| `TvChannelsService` | TV channel list from your M3U API or mock data |
+| `FootballApiService` | Football fixtures/live scores (SportSRC or mock) |
+| `TmdbService` | TMDB movie search, discover, detail, trailers (or mock) |
 
 **Dependency Injection:** Services with no-arg constructors are registered via @StackedApp in app.dart. Services needing constructor injection (UserRepository, UserService) are registered manually in main.dart after setupLocator().
 

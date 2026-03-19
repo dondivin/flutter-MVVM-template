@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:template_project/app/app.locator.dart';
+import 'package:template_project/ui/services/connectivity_service.dart';
 import 'package:template_project/ui/services/logger_service.dart';
 
 class HttpService {
@@ -83,13 +86,25 @@ class HttpService {
     final effectiveTimeout = requestTimeout ?? timeout;
     try {
       return await request().timeout(effectiveTimeout);
+    } on SocketException catch (e) {
+      LoggerService.warning('HTTP $method network error: $url', tag: 'HTTP');
+      _reportOffline();
+      throw e;
     } on TimeoutException {
       LoggerService.warning('HTTP $method timeout: $url', tag: 'HTTP');
+      _reportOffline();
       rethrow;
     } catch (e) {
       LoggerService.error('HTTP $method error: $url', tag: 'HTTP', error: e);
       rethrow;
     }
+  }
+
+  void _reportOffline() {
+    try {
+      final connectivity = locator<ConnectivityService>();
+      connectivity.checkConnectivity();
+    } catch (_) {}
   }
 
   void dispose() {

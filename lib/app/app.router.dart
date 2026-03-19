@@ -17,6 +17,7 @@ import 'package:template_project/ui/views/profile/profile_view.dart' as _i6;
 import 'package:template_project/ui/views/register/register_view.dart' as _i4;
 import 'package:template_project/ui/views/settings/settings_view.dart' as _i7;
 import 'package:template_project/ui/views/startup/startup_view.dart' as _i2;
+import 'package:template_project/ui/views/watch/watch_view.dart' as _i11;
 
 class Routes {
   static const startupView = '/';
@@ -26,6 +27,8 @@ class Routes {
   static const registerView = '/register-view';
 
   static const homeView = '/home-view';
+
+  static const watchView = '/watch-view';
 
   static const profileView = '/profile-view';
 
@@ -38,6 +41,7 @@ class Routes {
     loginView,
     registerView,
     homeView,
+    watchView,
     profileView,
     settingsView,
     browserView,
@@ -61,6 +65,10 @@ class StackedRouter extends _i1.RouterBase {
     _i1.RouteDef(
       Routes.homeView,
       page: _i5.HomeView,
+    ),
+    _i1.RouteDef(
+      Routes.watchView,
+      page: _i11.WatchView,
     ),
     _i1.RouteDef(
       Routes.profileView,
@@ -110,6 +118,15 @@ class StackedRouter extends _i1.RouterBase {
       );
       return _i9.MaterialPageRoute<dynamic>(
         builder: (context) => _i5.HomeView(key: args.key),
+        settings: data,
+      );
+    },
+    _i11.WatchView: (data) {
+      final args = data.getArgs<WatchViewArguments>(
+        orElse: () => const WatchViewArguments(),
+      );
+      return _i9.MaterialPageRoute<dynamic>(
+        builder: (context) => _i11.WatchView(key: args.key),
         settings: data,
       );
     },
@@ -228,6 +245,28 @@ class HomeViewArguments {
 
   @override
   bool operator ==(covariant HomeViewArguments other) {
+    if (identical(this, other)) return true;
+    return other.key == key;
+  }
+
+  @override
+  int get hashCode {
+    return key.hashCode;
+  }
+}
+
+class WatchViewArguments {
+  const WatchViewArguments({this.key});
+
+  final _i9.Key? key;
+
+  @override
+  String toString() {
+    return '{"key": "$key"}';
+  }
+
+  @override
+  bool operator ==(covariant WatchViewArguments other) {
     if (identical(this, other)) return true;
     return other.key == key;
   }
@@ -374,6 +413,22 @@ extension NavigatorStateExtension on _i10.NavigationService {
         transition: transition);
   }
 
+  Future<dynamic> navigateToWatchView({
+    _i9.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return navigateTo<dynamic>(Routes.watchView,
+        arguments: WatchViewArguments(key: key),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
   Future<dynamic> navigateToProfileView({
     _i9.Key? key,
     int? routerId,
@@ -481,6 +536,22 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }) async {
     return replaceWith<dynamic>(Routes.homeView,
         arguments: HomeViewArguments(key: key),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
+  Future<dynamic> replaceWithWatchView({
+    _i9.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return replaceWith<dynamic>(Routes.watchView,
+        arguments: WatchViewArguments(key: key),
         id: routerId,
         preventDuplicates: preventDuplicates,
         parameters: parameters,

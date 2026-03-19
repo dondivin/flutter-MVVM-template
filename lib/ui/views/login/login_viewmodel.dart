@@ -41,7 +41,7 @@ class LoginViewModel extends AppBaseViewModel {
       return;
     }
 
-    await runSafe(() async {
+    await runOnline(() async {
       await _authService.signInWithEmail(email: email, password: password);
       await _userService.loadUser();
       _sessionService.startSession();
@@ -51,7 +51,7 @@ class LoginViewModel extends AppBaseViewModel {
   }
 
   Future<void> signInWithGoogle() async {
-    await runSafe(() async {
+    await runOnline(() async {
       final user = await _authService.signInWithGoogle();
       if (user != null) {
         await _userService.loadUser();

@@ -74,7 +74,7 @@ class RegisterViewModel extends AppBaseViewModel {
       return;
     }
 
-    await runSafe(() async {
+    await runOnline(() async {
       await _authService.registerWithEmail(
         email: email,
         password: password,

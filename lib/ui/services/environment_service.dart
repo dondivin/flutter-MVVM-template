@@ -31,12 +31,20 @@ class EnvironmentConfig {
   final String cloudinaryUploadPreset;
   final bool enableLogging;
 
+  /// TMDB API key for movies/series (get free key at themoviedb.org). Empty = mock data.
+  final String tmdbApiKey;
+
+  /// API-Football key (api-football.com via RapidAPI, free: 100 req/day). Empty = mock data.
+  final String apiFootballKey;
+
   const EnvironmentConfig({
     required this.appName,
     required this.baseApiUrl,
     required this.cloudinaryCloudName,
     required this.cloudinaryUploadPreset,
     required this.enableLogging,
+    this.tmdbApiKey = '',
+    this.apiFootballKey = '',
   });
 
   factory EnvironmentConfig.dev() => const EnvironmentConfig(
@@ -45,6 +53,8 @@ class EnvironmentConfig {
         cloudinaryCloudName: 'your_cloud_name',
         cloudinaryUploadPreset: 'your_preset',
         enableLogging: true,
+        tmdbApiKey: '',
+        apiFootballKey: '',
       );
 
   factory EnvironmentConfig.staging() => const EnvironmentConfig(
@@ -53,6 +63,8 @@ class EnvironmentConfig {
         cloudinaryCloudName: 'your_cloud_name',
         cloudinaryUploadPreset: 'your_preset',
         enableLogging: true,
+        tmdbApiKey: '',
+        apiFootballKey: '',
       );
 
   factory EnvironmentConfig.prod() => const EnvironmentConfig(
@@ -61,5 +73,7 @@ class EnvironmentConfig {
         cloudinaryCloudName: 'your_cloud_name',
         cloudinaryUploadPreset: 'your_preset',
         enableLogging: false,
+        tmdbApiKey: '',
+        apiFootballKey: '',
       );
 }
