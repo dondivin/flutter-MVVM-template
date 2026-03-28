@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 
 class NeumorphicSelect extends StatefulWidget {
   final List<String> items;
@@ -130,10 +131,132 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
 
     return OverlayEntry(
       builder: (context) {
-        final theme = NeumorphicTheme.currentTheme(context);
-        final baseColor = theme.baseColor;
-        final textColor =
-            theme.defaultTextColor ?? Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+        final mTheme = Theme.of(context);
+        final Color baseColor;
+        final Color textColor;
+        final Color accentColor;
+
+        if (isNeumorphicStyle) {
+          final neuTheme = NeumorphicTheme.currentTheme(context);
+          baseColor = neuTheme.baseColor;
+          textColor = neuTheme.defaultTextColor ??
+              mTheme.textTheme.bodyLarge?.color ??
+              Colors.black;
+          accentColor = NeumorphicTheme.accentColor(context);
+        } else {
+          baseColor = mTheme.colorScheme.surface;
+          textColor = mTheme.colorScheme.onSurface;
+          accentColor = mTheme.colorScheme.primary;
+        }
+
+        final dropdownContent = ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: 250,
+            maxWidth: size.width,
+            minWidth: size.width,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.searchable)
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: TextField(
+                    controller: _searchController,
+                    onChanged: _onSearchChanged,
+                    style: TextStyle(color: textColor),
+                    decoration: InputDecoration(
+                      hintText: 'Search...',
+                      hintStyle: TextStyle(color: textColor.withOpacity(0.5)),
+                      prefixIcon: Icon(Icons.search, color: textColor.withOpacity(0.5)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide.none,
+                      ),
+                      filled: true,
+                      fillColor: baseColor,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    ),
+                  ),
+                ),
+              Flexible(
+                child: StatefulBuilder(
+                  builder: (context, setDropdownState) {
+                    return ListView.builder(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap: true,
+                      itemCount: _filteredItems.length,
+                      itemBuilder: (context, index) {
+                        final item = _filteredItems[index];
+                        final isSelected = widget.isMultiSelect
+                            ? _selectedValues.contains(item)
+                            : item == _selectedValue;
+
+                        return InkWell(
+                          onTap: () {
+                            _onItemSelected(item);
+                            setDropdownState(() {});
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            decoration: BoxDecoration(
+                              color: isSelected ? accentColor.withOpacity(0.1) : Colors.transparent,
+                            ),
+                            child: Row(
+                              children: [
+                                if (widget.isMultiSelect)
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 8),
+                                    child: Icon(
+                                      isSelected ? Icons.check_box : Icons.check_box_outline_blank,
+                                      size: 20,
+                                      color: isSelected ? accentColor : textColor.withOpacity(0.5),
+                                    ),
+                                  ),
+                                Expanded(
+                                  child: Text(
+                                    item,
+                                    style: TextStyle(
+                                      color: isSelected ? accentColor : textColor,
+                                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                                    ),
+                                  ),
+                                ),
+                                if (!widget.isMultiSelect && isSelected)
+                                  Icon(Icons.check, size: 18, color: accentColor),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+
+        Widget dropdownWidget;
+        if (isNeumorphicStyle) {
+          dropdownWidget = Neumorphic(
+            style: NeumorphicStyle(
+              depth: 4,
+              intensity: 0.65,
+              boxShape: NeumorphicBoxShape.roundRect(BorderRadius.circular(12)),
+              color: baseColor,
+            ),
+            child: dropdownContent,
+          );
+        } else {
+          dropdownWidget = Card(
+            elevation: 8,
+            margin: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            color: baseColor,
+            child: dropdownContent,
+          );
+        }
 
         return Stack(
           children: [
@@ -148,130 +271,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
               showWhenUnlinked: false,
               child: Material(
                 color: Colors.transparent,
-                child: Neumorphic(
-                  style: NeumorphicStyle(
-                    depth: 4,
-                    intensity: 0.65,
-                    boxShape: NeumorphicBoxShape.roundRect(
-                      BorderRadius.circular(12),
-                    ),
-                    color: baseColor,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxHeight: 250,
-                      maxWidth: size.width,
-                      minWidth: size.width,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (widget.searchable)
-                          Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: TextField(
-                              controller: _searchController,
-                              onChanged: _onSearchChanged,
-                              style: TextStyle(color: textColor),
-                              decoration: InputDecoration(
-                                hintText: 'Search...',
-                                hintStyle:
-                                    TextStyle(color: textColor.withOpacity(0.5)),
-                                prefixIcon:
-                                    Icon(Icons.search, color: textColor.withOpacity(0.5)),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: BorderSide.none,
-                                ),
-                                filled: true,
-                                fillColor: baseColor,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
-                                ),
-                              ),
-                            ),
-                          ),
-                        Flexible(
-                          child: StatefulBuilder(
-                            builder: (context, setDropdownState) {
-                              return ListView.builder(
-                                padding: EdgeInsets.zero,
-                                shrinkWrap: true,
-                                itemCount: _filteredItems.length,
-                                itemBuilder: (context, index) {
-                                  final item = _filteredItems[index];
-                                  final isSelected = widget.isMultiSelect
-                                      ? _selectedValues.contains(item)
-                                      : item == _selectedValue;
-
-                                  return InkWell(
-                                    onTap: () {
-                                      _onItemSelected(item);
-                                      setDropdownState(() {});
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                        vertical: 12,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: isSelected
-                                            ? NeumorphicTheme.accentColor(context)
-                                                .withOpacity(0.1)
-                                            : Colors.transparent,
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          if (widget.isMultiSelect)
-                                            Padding(
-                                              padding:
-                                                  const EdgeInsets.only(right: 8),
-                                              child: Icon(
-                                                isSelected
-                                                    ? Icons.check_box
-                                                    : Icons.check_box_outline_blank,
-                                                size: 20,
-                                                color: isSelected
-                                                    ? NeumorphicTheme.accentColor(
-                                                        context)
-                                                    : textColor.withOpacity(0.5),
-                                              ),
-                                            ),
-                                          Expanded(
-                                            child: Text(
-                                              item,
-                                              style: TextStyle(
-                                                color: isSelected
-                                                    ? NeumorphicTheme.accentColor(
-                                                        context)
-                                                    : textColor,
-                                                fontWeight: isSelected
-                                                    ? FontWeight.w600
-                                                    : FontWeight.normal,
-                                              ),
-                                            ),
-                                          ),
-                                          if (!widget.isMultiSelect && isSelected)
-                                            Icon(
-                                              Icons.check,
-                                              size: 18,
-                                              color:
-                                                  NeumorphicTheme.accentColor(context),
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                child: dropdownWidget,
               ),
             ),
           ],
@@ -282,9 +282,70 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = NeumorphicTheme.currentTheme(context).defaultTextColor ??
-        Theme.of(context).textTheme.bodyLarge?.color ??
-        Colors.black;
+    final mTheme = Theme.of(context);
+    final Color textColor;
+    if (isNeumorphicStyle) {
+      textColor = NeumorphicTheme.currentTheme(context).defaultTextColor ??
+          mTheme.textTheme.bodyLarge?.color ??
+          Colors.black;
+    } else {
+      textColor = mTheme.colorScheme.onSurface;
+    }
+
+    final triggerContent = Row(
+      children: [
+        Expanded(
+          child: Text(
+            _displayText,
+            style: TextStyle(
+              color: _hasSelection ? textColor : textColor.withOpacity(0.5),
+              fontSize: 15,
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        AnimatedRotation(
+          turns: _isOpen ? 0.5 : 0,
+          duration: const Duration(milliseconds: 200),
+          child: Icon(Icons.keyboard_arrow_down, color: textColor.withOpacity(0.6)),
+        ),
+      ],
+    );
+
+    Widget trigger;
+    if (isNeumorphicStyle) {
+      trigger = NeumorphicButton(
+        onPressed: _toggleDropdown,
+        style: NeumorphicStyle(
+          depth: _isOpen ? -3 : 4,
+          intensity: 0.65,
+          boxShape: NeumorphicBoxShape.roundRect(BorderRadius.circular(12)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: triggerContent,
+      );
+    } else {
+      trigger = Material(
+        color: mTheme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          onTap: _toggleDropdown,
+          borderRadius: BorderRadius.circular(12),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: _isOpen ? mTheme.colorScheme.primary : mTheme.colorScheme.outline,
+                width: _isOpen ? 2 : 1,
+              ),
+            ),
+            child: triggerContent,
+          ),
+        ),
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,41 +365,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
           ),
         CompositedTransformTarget(
           link: _layerLink,
-          child: NeumorphicButton(
-            onPressed: _toggleDropdown,
-            style: NeumorphicStyle(
-              depth: _isOpen ? -3 : 4,
-              intensity: 0.65,
-              boxShape: NeumorphicBoxShape.roundRect(
-                BorderRadius.circular(12),
-              ),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _displayText,
-                    style: TextStyle(
-                      color: _hasSelection
-                          ? textColor
-                          : textColor.withOpacity(0.5),
-                      fontSize: 15,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                AnimatedRotation(
-                  turns: _isOpen ? 0.5 : 0,
-                  duration: const Duration(milliseconds: 200),
-                  child: Icon(
-                    Icons.keyboard_arrow_down,
-                    color: textColor.withOpacity(0.6),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          child: trigger,
         ),
       ],
     );

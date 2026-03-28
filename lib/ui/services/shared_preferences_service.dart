@@ -5,6 +5,7 @@ class SharedPreferencesService with ListenableServiceMixin {
   late SharedPreferences _prefs;
 
   static const String _themeKey = 'theme';
+  static const String _appStyleKey = 'app_style';
   static const String _userIdKey = 'user_id';
   static const String _userEmailKey = 'user_email';
   static const String _userNameKey = 'user_name';
@@ -12,13 +13,15 @@ class SharedPreferencesService with ListenableServiceMixin {
   static const String _sessionLoginTimeKey = 'session_login_time';
 
   final ReactiveValue<String> _theme = ReactiveValue<String>('light');
+  final ReactiveValue<String> _appStyle = ReactiveValue<String>('neumorphic');
   final ReactiveValue<String?> _userId = ReactiveValue<String?>(null);
 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
     _theme.value = _prefs.getString(_themeKey) ?? 'light';
+    _appStyle.value = _prefs.getString(_appStyleKey) ?? 'neumorphic';
     _userId.value = _prefs.getString(_userIdKey);
-    listenToReactiveValues([_theme, _userId]);
+    listenToReactiveValues([_theme, _appStyle, _userId]);
   }
 
   // Theme
@@ -33,6 +36,14 @@ class SharedPreferencesService with ListenableServiceMixin {
   Future<void> toggleTheme() async {
     final newTheme = _theme.value == 'dark' ? 'light' : 'dark';
     await setTheme(newTheme);
+  }
+
+  // App Style
+  String get appStyle => _appStyle.value;
+
+  Future<void> setAppStyle(String style) async {
+    await _prefs.setString(_appStyleKey, style);
+    _appStyle.value = style;
   }
 
   // User Session
@@ -81,6 +92,7 @@ class SharedPreferencesService with ListenableServiceMixin {
   Future<void> clear() async {
     await _prefs.clear();
     _theme.value = 'light';
+    _appStyle.value = 'neumorphic';
     _userId.value = null;
   }
 }

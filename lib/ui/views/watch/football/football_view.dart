@@ -1,9 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
 import 'package:template_project/ui/common/components/neumorphic_select.dart';
 import 'package:template_project/ui/common/components/skeleton_loader.dart';
 import 'package:template_project/ui/common/model/football_match_model.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 import 'package:template_project/ui/views/watch/football/football_viewmodel.dart';
 import 'package:template_project/ui/views/watch/football/match_detail_sheet.dart';
 
@@ -62,7 +64,7 @@ class FootballView extends StackedView<FootballViewModel> {
                     ),
                   ),
                 ),
-              Neumorphic(
+              AdaptiveNeu(
                 style: NeumorphicStyle(
                   depth: -2,
                   intensity: 0.7,
@@ -184,7 +186,7 @@ class FootballView extends StackedView<FootballViewModel> {
             return Container(
               height: MediaQuery.of(context).size.height * 0.5,
               decoration: BoxDecoration(
-                color: NeumorphicTheme.currentTheme(context).baseColor,
+                color: adaptiveBackground(context),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(24)),
               ),
@@ -236,7 +238,7 @@ class _MatchCard extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Neumorphic(
+      child: AdaptiveNeu(
         style: NeumorphicStyle(
           depth: 4,
           intensity: 0.6,

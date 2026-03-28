@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 import 'package:template_project/ui/views/watch/movies/movies_viewmodel.dart';
 
 class SeriesDetailSheet extends StatefulWidget {
@@ -45,7 +47,6 @@ class _SeriesDetailSheetState extends State<SeriesDetailSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final neuTheme = NeumorphicTheme.currentTheme(context);
     final screenHeight = MediaQuery.of(context).size.height;
 
     return AnimatedBuilder(
@@ -57,20 +58,19 @@ class _SeriesDetailSheetState extends State<SeriesDetailSheet> {
         return Container(
           height: screenHeight * 0.85,
           decoration: BoxDecoration(
-            color: neuTheme.baseColor,
+            color: adaptiveBackground(context),
             borderRadius:
                 const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: loading || show == null
               ? const Center(child: CircularProgressIndicator())
-              : _buildContent(context, theme, neuTheme),
+              : _buildContent(context, theme),
         );
       },
     );
   }
 
-  Widget _buildContent(
-      BuildContext context, ThemeData theme, NeumorphicThemeData neuTheme) {
+  Widget _buildContent(BuildContext context, ThemeData theme) {
     final show = vm.selectedSeries!;
 
     return Column(
@@ -245,7 +245,7 @@ class _SeriesDetailSheetState extends State<SeriesDetailSheet> {
                 if (show.trailerYoutubeKey != null) ...[
                   SizedBox(
                     width: double.infinity,
-                    child: NeumorphicButton(
+                    child: AdaptiveNeuButton(
                       onPressed: () {
                         if (_showTrailer) {
                           _stopTrailer();
@@ -260,31 +260,29 @@ class _SeriesDetailSheetState extends State<SeriesDetailSheet> {
                         boxShape: NeumorphicBoxShape.roundRect(
                             BorderRadius.circular(12)),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              _showTrailer
-                                  ? Icons.stop
-                                  : Icons.play_circle_filled,
-                              size: 24,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            _showTrailer
+                                ? Icons.stop
+                                : Icons.play_circle_filled,
+                            size: 24,
+                            color: _showTrailer ? Colors.white : null,
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            _showTrailer
+                                ? 'Stop Trailer'
+                                : 'Watch Trailer',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
                               color: _showTrailer ? Colors.white : null,
                             ),
-                            const SizedBox(width: 10),
-                            Text(
-                              _showTrailer
-                                  ? 'Stop Trailer'
-                                  : 'Watch Trailer',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: _showTrailer ? Colors.white : null,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

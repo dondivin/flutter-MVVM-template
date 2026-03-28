@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 import 'package:template_project/ui/common/components/skeleton_loader.dart';
 import 'package:template_project/ui/common/model/movie_model.dart';
 import 'package:template_project/ui/common/model/tv_show_model.dart';
@@ -14,7 +16,6 @@ class MoviesView extends StackedView<MoviesViewModel> {
   @override
   Widget builder(
       BuildContext context, MoviesViewModel viewModel, Widget? child) {
-    final neuTheme = NeumorphicTheme.currentTheme(context);
     final theme = Theme.of(context);
 
     if (viewModel.isLoading &&
@@ -49,7 +50,7 @@ class MoviesView extends StackedView<MoviesViewModel> {
           // Search bar
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Neumorphic(
+            child: AdaptiveNeu(
               style: NeumorphicStyle(
                 depth: -2,
                 intensity: 0.7,
@@ -81,8 +82,8 @@ class MoviesView extends StackedView<MoviesViewModel> {
           ),
           Expanded(
             child: viewModel.showSeries
-                ? _buildSeriesContent(context, viewModel, theme, neuTheme)
-                : _buildMoviesContent(context, viewModel, theme, neuTheme),
+                ? _buildSeriesContent(context, viewModel, theme)
+                : _buildMoviesContent(context, viewModel, theme),
           ),
         ],
       ),
@@ -94,7 +95,7 @@ class MoviesView extends StackedView<MoviesViewModel> {
   // ---------------------------------------------------------------------------
 
   Widget _buildMoviesContent(BuildContext context, MoviesViewModel viewModel,
-      ThemeData theme, NeumorphicThemeData neuTheme) {
+      ThemeData theme) {
     if (viewModel.isSearching) {
       return _buildMovieSearchResults(context, viewModel, theme);
     }
@@ -199,7 +200,7 @@ class MoviesView extends StackedView<MoviesViewModel> {
   // ---------------------------------------------------------------------------
 
   Widget _buildSeriesContent(BuildContext context, MoviesViewModel viewModel,
-      ThemeData theme, NeumorphicThemeData neuTheme) {
+      ThemeData theme) {
     if (viewModel.isSearching) {
       return _buildSeriesSearchResults(context, viewModel, theme);
     }
@@ -386,7 +387,7 @@ class _ToggleChip extends StatelessWidget {
     final theme = Theme.of(context);
     return GestureDetector(
       onTap: onTap,
-      child: Neumorphic(
+      child: AdaptiveNeu(
         style: NeumorphicStyle(
           depth: selected ? -3 : 3,
           intensity: 0.6,
@@ -518,7 +519,7 @@ class _MoviePosterCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: onTap,
-      child: Neumorphic(
+      child: AdaptiveNeu(
         style: NeumorphicStyle(
           depth: 3,
           intensity: 0.5,

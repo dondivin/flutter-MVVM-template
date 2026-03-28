@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 
 enum InputType {
   text,
@@ -212,63 +213,90 @@ class _CustomInputFieldState extends State<CustomInputField> {
     return const SizedBox.shrink();
   }
 
+  Widget _buildTextField(ThemeData theme) {
+    return widget.inputType == InputType.file
+        ? GestureDetector(
+            onTap: widget.readOnly ? null : _pickFile,
+            child: AbsorbPointer(
+              child: TextField(
+                controller: widget.controller,
+                focusNode: _focusNode,
+                readOnly: true,
+                decoration: InputDecoration(
+                  hintText: widget.hintText ?? 'Choose a file',
+                  border: InputBorder.none,
+                  hintStyle: TextStyle(color: theme.hintColor),
+                ),
+              ),
+            ),
+          )
+        : TextField(
+            controller: widget.controller,
+            focusNode: _focusNode,
+            obscureText: widget.obscureText,
+            readOnly: widget.readOnly,
+            keyboardType: _keyboardType,
+            inputFormatters: _inputFormatters,
+            maxLines: _maxLines,
+            decoration: InputDecoration(
+              hintText: widget.hintText,
+              border: InputBorder.none,
+              hintStyle: TextStyle(color: theme.hintColor),
+            ),
+          );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final depth = _hasFocus ? -4.0 : 3.0;
     final borderColor = widget.hasError ? Colors.red : Colors.transparent;
+
+    final innerRow = Row(
+      children: [
+        if (widget.prefixIcon != null) ...[
+          widget.prefixIcon!,
+          const SizedBox(width: 10),
+        ],
+        Expanded(child: _buildTextField(theme)),
+        _buildSuffix(),
+      ],
+    );
+
+    if (isNeumorphicStyle) {
+      final depth = _hasFocus ? -4.0 : 3.0;
+      return SizedBox(
+        width: widget.width,
+        child: Neumorphic(
+          style: NeumorphicStyle(
+            depth: depth,
+            intensity: 0.65,
+            boxShape: NeumorphicBoxShape.roundRect(BorderRadius.circular(12)),
+            border: NeumorphicBorder(color: borderColor, width: 1),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          child: innerRow,
+        ),
+      );
+    }
 
     return SizedBox(
       width: widget.width,
-      child: Neumorphic(
-        style: NeumorphicStyle(
-          depth: depth,
-          intensity: 0.65,
-          boxShape: NeumorphicBoxShape.roundRect(BorderRadius.circular(12)),
-          border: NeumorphicBorder(color: borderColor, width: 1),
-        ),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        child: Row(
-          children: [
-            if (widget.prefixIcon != null) ...[
-              widget.prefixIcon!,
-              const SizedBox(width: 10),
-            ],
-            Expanded(
-              child: widget.inputType == InputType.file
-                  ? GestureDetector(
-                      onTap: widget.readOnly ? null : _pickFile,
-                      child: AbsorbPointer(
-                        child: TextField(
-                          controller: widget.controller,
-                          focusNode: _focusNode,
-                          readOnly: true,
-                          decoration: InputDecoration(
-                            hintText: widget.hintText ?? 'Choose a file',
-                            border: InputBorder.none,
-                            hintStyle: TextStyle(color: theme.hintColor),
-                          ),
-                        ),
-                      ),
-                    )
-                  : TextField(
-                      controller: widget.controller,
-                      focusNode: _focusNode,
-                      obscureText: widget.obscureText,
-                      readOnly: widget.readOnly,
-                      keyboardType: _keyboardType,
-                      inputFormatters: _inputFormatters,
-                      maxLines: _maxLines,
-                      decoration: InputDecoration(
-                        hintText: widget.hintText,
-                        border: InputBorder.none,
-                        hintStyle: TextStyle(color: theme.hintColor),
-                      ),
-                    ),
-            ),
-            _buildSuffix(),
-          ],
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: widget.hasError
+                ? Colors.red
+                : _hasFocus
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.outline,
+            width: _hasFocus ? 2 : 1,
+          ),
+          color: theme.colorScheme.surface,
         ),
+        child: innerRow,
       ),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 import 'package:template_project/ui/common/components/neumorphic_select.dart';
 import 'package:template_project/ui/common/components/skeleton_loader.dart';
 import 'package:template_project/ui/common/model/tv_channel_model.dart';
@@ -20,7 +22,7 @@ class TvView extends StackedView<TvViewModel> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Neumorphic(
+              AdaptiveNeu(
                 style: NeumorphicStyle(
                   depth: -2,
                   intensity: 0.7,
@@ -135,7 +137,7 @@ class _ChannelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NeumorphicButton(
+    return AdaptiveNeuButton(
       onPressed: onTap,
       style: NeumorphicStyle(
         depth: 4,
@@ -146,7 +148,7 @@ class _ChannelCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Neumorphic(
+          AdaptiveNeu(
             style: const NeumorphicStyle(
               depth: 2,
               boxShape: NeumorphicBoxShape.circle(),

@@ -3,6 +3,7 @@ import 'package:template_project/app/app.bottomsheets.dart';
 import 'package:template_project/app/app.dialogs.dart';
 import 'package:template_project/app/app.locator.dart';
 import 'package:template_project/ui/common/base_viewmodel.dart';
+import 'package:template_project/ui/common/utils/app_enums.dart';
 import 'package:template_project/ui/common/utils/snackbar_helper.dart';
 import 'package:template_project/ui/services/connectivity_service.dart';
 import 'package:template_project/ui/services/environment_service.dart';
@@ -29,6 +30,7 @@ class SettingsViewModel extends AppBaseViewModel {
 
   // --- General Settings ---
   bool get isDarkMode => _themeService.isDarkMode;
+  AppStyle get appStyle => _themeService.appStyle;
   bool get isOnline => _connectivityService.isOnline;
   String get appVersion => '1.0.0';
   String get environmentName => EnvironmentService.current.name.toUpperCase();
@@ -63,6 +65,11 @@ class SettingsViewModel extends AppBaseViewModel {
   // --- Actions ---
   Future<void> toggleTheme() async {
     await _themeService.toggleTheme();
+    rebuildUi();
+  }
+
+  Future<void> setAppStyle(AppStyle style) async {
+    await _themeService.setAppStyle(style);
     rebuildUi();
   }
 

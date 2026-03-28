@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -34,55 +35,74 @@ class CustomButton extends StatelessWidget {
     final theme = Theme.of(context);
     final bgColor = backgroundColor ?? theme.primaryColor;
     final fgColor = textColor ?? Colors.white;
+    final effectiveOnPressed = (isDisabled || isLoading) ? null : onPressed;
+
+    final content = _buildContent(fgColor);
+
+    if (isNeumorphicStyle) {
+      return SizedBox(
+        width: width,
+        height: height,
+        child: NeumorphicButton(
+          onPressed: effectiveOnPressed,
+          style: NeumorphicStyle(
+            depth: isDisabled ? 0 : 4,
+            intensity: 0.7,
+            boxShape: NeumorphicBoxShape.roundRect(
+              BorderRadius.circular(borderRadius),
+            ),
+            color: isDisabled ? bgColor.withOpacity(0.5) : bgColor,
+          ),
+          padding: EdgeInsets.zero,
+          child: Center(child: content),
+        ),
+      );
+    }
 
     return SizedBox(
       width: width,
       height: height,
-      child: NeumorphicButton(
-        onPressed: (isDisabled || isLoading) ? null : onPressed,
-        style: NeumorphicStyle(
-          depth: isDisabled ? 0 : 4,
-          intensity: 0.7,
-          boxShape: NeumorphicBoxShape.roundRect(
-            BorderRadius.circular(borderRadius),
+      child: FilledButton(
+        onPressed: effectiveOnPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: isDisabled ? bgColor.withOpacity(0.5) : bgColor,
+          foregroundColor: fgColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(borderRadius),
           ),
-          color: isDisabled ? bgColor.withOpacity(0.5) : bgColor,
+          padding: EdgeInsets.zero,
         ),
-        padding: EdgeInsets.zero,
-        child: Center(
-          child: isLoading
-              ? SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    valueColor: AlwaysStoppedAnimation<Color>(fgColor),
-                  ),
-                )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (prefixIcon != null) ...[
-                      prefixIcon!,
-                      const SizedBox(width: 8),
-                    ],
-                    Text(
-                      text,
-                      style: TextStyle(
-                        color: fgColor,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (suffixIcon != null) ...[
-                      const SizedBox(width: 8),
-                      suffixIcon!,
-                    ],
-                  ],
-                ),
-        ),
+        child: content,
       ),
+    );
+  }
+
+  Widget _buildContent(Color fgColor) {
+    if (isLoading) {
+      return SizedBox(
+        width: 24,
+        height: 24,
+        child: CircularProgressIndicator(
+          strokeWidth: 2.5,
+          valueColor: AlwaysStoppedAnimation<Color>(fgColor),
+        ),
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        if (prefixIcon != null) ...[prefixIcon!, const SizedBox(width: 8)],
+        Text(
+          text,
+          style: TextStyle(
+            color: fgColor,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        if (suffixIcon != null) ...[const SizedBox(width: 8), suffixIcon!],
+      ],
     );
   }
 }

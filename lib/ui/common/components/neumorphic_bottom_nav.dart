@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 
 class NeumorphicNavItem {
   final IconData icon;
@@ -25,6 +26,26 @@ class NeumorphicBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!isNeumorphicStyle) {
+      return _buildMaterialNav(context);
+    }
+    return _buildNeumorphicNav(context);
+  }
+
+  Widget _buildMaterialNav(BuildContext context) {
+    return NavigationBar(
+      selectedIndex: currentIndex,
+      onDestinationSelected: onTap,
+      destinations: items
+          .map((item) => NavigationDestination(
+                icon: Icon(item.icon),
+                label: item.label,
+              ))
+          .toList(),
+    );
+  }
+
+  Widget _buildNeumorphicNav(BuildContext context) {
     final theme = NeumorphicTheme.currentTheme(context);
     final accentColor = NeumorphicTheme.accentColor(context);
     final textColor = theme.defaultTextColor ??
@@ -121,8 +142,15 @@ class NeumorphicFAB extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accentColor =
-        color ?? NeumorphicTheme.accentColor(context);
+    final accentColor = color ?? Theme.of(context).colorScheme.primary;
+
+    if (!isNeumorphicStyle) {
+      return FloatingActionButton(
+        onPressed: onPressed,
+        backgroundColor: accentColor,
+        child: Icon(icon, size: size * 0.43, color: Colors.white),
+      );
+    }
 
     return NeumorphicButton(
       onPressed: onPressed ?? () {},
@@ -133,11 +161,7 @@ class NeumorphicFAB extends StatelessWidget {
         color: accentColor,
       ),
       padding: EdgeInsets.all(size * 0.28),
-      child: Icon(
-        icon,
-        size: size * 0.43,
-        color: Colors.white,
-      ),
+      child: Icon(icon, size: size * 0.43, color: Colors.white),
     );
   }
 }
@@ -191,10 +215,8 @@ class _NeumorphicScaffoldState extends State<NeumorphicScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = NeumorphicTheme.currentTheme(context);
-
     return Scaffold(
-      backgroundColor: theme.baseColor,
+      backgroundColor: adaptiveBackground(context),
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),

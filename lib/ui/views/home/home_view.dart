@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 import 'package:template_project/ui/common/components/collapse_card.dart';
 import 'package:template_project/ui/common/components/custom_chip.dart';
 import 'package:template_project/ui/common/components/info_card.dart';
@@ -49,10 +50,9 @@ class _HomeContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final neuTheme = NeumorphicTheme.currentTheme(context);
 
     return Scaffold(
-      backgroundColor: neuTheme.baseColor,
+      backgroundColor: adaptiveBackground(context),
       body: SafeArea(
         child: viewModel.isLoadingData
             ? _buildSkeleton()
@@ -354,7 +354,7 @@ class _QuickActionButton extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Expanded(
-      child: NeumorphicButton(
+      child: AdaptiveNeuButton(
         onPressed: onTap,
         style: NeumorphicStyle(
           depth: 3,

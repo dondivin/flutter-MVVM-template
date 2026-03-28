@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 import 'package:template_project/ui/common/components/tween_animation_wrapper.dart';
 import 'package:template_project/ui/common/model/browser_tab_model.dart';
 import 'package:template_project/ui/services/browser_service.dart';
@@ -17,11 +18,10 @@ class BrowserView extends StackedView<BrowserViewModel> {
   @override
   Widget builder(
       BuildContext context, BrowserViewModel viewModel, Widget? child) {
-    final neuTheme = NeumorphicTheme.currentTheme(context);
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: neuTheme.baseColor,
+      backgroundColor: adaptiveBackground(context),
       body: SafeArea(
         child: Column(
           children: [
@@ -70,7 +70,6 @@ class BrowserView extends StackedView<BrowserViewModel> {
                       child: _HomePageWidget(
                         viewModel: viewModel,
                         theme: theme,
-                        neuTheme: neuTheme,
                       ),
                     ),
                   if (!viewModel.showTabDrawer &&
@@ -82,7 +81,6 @@ class BrowserView extends StackedView<BrowserViewModel> {
                         errorInfo: viewModel
                             .getErrorInfo(viewModel.activeTab!.id)!,
                         onRetry: viewModel.retryFailedUrl,
-                        neuTheme: neuTheme,
                         theme: theme,
                       ),
                     ),
@@ -103,11 +101,10 @@ class BrowserView extends StackedView<BrowserViewModel> {
                     child: viewModel.showTabDrawer
                         ? Container(
                             key: const ValueKey('tab-drawer'),
-                            color: neuTheme.baseColor,
+                            color: adaptiveBackground(context),
                             child: _TabDrawer(
                               viewModel: viewModel,
                               theme: theme,
-                              neuTheme: neuTheme,
                             ),
                           )
                         : const SizedBox.shrink(
@@ -120,7 +117,6 @@ class BrowserView extends StackedView<BrowserViewModel> {
             _BottomBar(
               viewModel: viewModel,
               theme: theme,
-              neuTheme: neuTheme,
             ),
           ],
         ),
@@ -230,7 +226,7 @@ class _TopBarState extends State<_TopBar> {
           const SizedBox(width: 4),
           // Address bar
           Expanded(
-            child: Neumorphic(
+            child: AdaptiveNeu(
               style: NeumorphicStyle(
                 depth: -3,
                 intensity: 0.7,
@@ -303,7 +299,7 @@ class _TopBarState extends State<_TopBar> {
           // Tab count button
           GestureDetector(
             onTap: widget.viewModel.toggleTabDrawer,
-            child: Neumorphic(
+            child: AdaptiveNeu(
               style: NeumorphicStyle(
                 depth: 3,
                 intensity: 0.6,
@@ -425,17 +421,15 @@ class _WebViewStackState extends State<_WebViewStack> {
 class _BottomBar extends StatelessWidget {
   final BrowserViewModel viewModel;
   final ThemeData theme;
-  final NeumorphicThemeData neuTheme;
 
   const _BottomBar({
     required this.viewModel,
     required this.theme,
-    required this.neuTheme,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Neumorphic(
+    return AdaptiveNeu(
       style: const NeumorphicStyle(
         depth: 4,
         intensity: 0.6,
@@ -487,7 +481,7 @@ class _BottomBar extends StatelessWidget {
   void _showBrowserMenu(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: neuTheme.baseColor,
+      backgroundColor: adaptiveBackground(context),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -542,13 +536,11 @@ class _NavButton extends StatelessWidget {
 class _TabDrawer extends StatelessWidget {
   final BrowserViewModel viewModel;
   final ThemeData theme;
-  final NeumorphicThemeData neuTheme;
 
   const _TabDrawer({
     super.key,
     required this.viewModel,
     required this.theme,
-    required this.neuTheme,
   });
 
   @override
@@ -1308,12 +1300,10 @@ class _CookiesSheetState extends State<_CookiesSheet> {
 class _HomePageWidget extends StatefulWidget {
   final BrowserViewModel viewModel;
   final ThemeData theme;
-  final NeumorphicThemeData neuTheme;
 
   const _HomePageWidget({
     required this.viewModel,
     required this.theme,
-    required this.neuTheme,
   });
 
   @override
@@ -1351,7 +1341,7 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
       builder: (ctx) {
         final theme = widget.theme;
         return AlertDialog(
-          backgroundColor: widget.neuTheme.baseColor,
+          backgroundColor: adaptiveBackground(ctx),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text('Add Shortcut',
@@ -1461,7 +1451,7 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
     final history = widget.viewModel.history;
 
     return ColoredBox(
-      color: widget.neuTheme.baseColor,
+      color: adaptiveBackground(context),
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         child: Column(
@@ -1479,7 +1469,7 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
               ),
             ),
             const SizedBox(height: 16),
-            Neumorphic(
+            AdaptiveNeu(
               style: NeumorphicStyle(
                 depth: -3,
                 intensity: 0.7,
@@ -1570,7 +1560,6 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
                       faviconUrl: _faviconUrl(bookmark.url),
                       initial: _hostInitial(bookmark.url),
                       theme: theme,
-                      neuTheme: widget.neuTheme,
                       onTap: () =>
                           widget.viewModel.loadUrl(bookmark.url),
                       onLongPress: () =>
@@ -1579,7 +1568,6 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
                     ),
                   _AddTile(
                     theme: theme,
-                    neuTheme: widget.neuTheme,
                     onTap: _showAddShortcutDialog,
                   ),
                 ],
@@ -1612,7 +1600,6 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
                       faviconUrl: _faviconUrl(entry.url),
                       initial: _hostInitial(entry.url),
                       theme: theme,
-                      neuTheme: widget.neuTheme,
                       onTap: () =>
                           widget.viewModel.loadUrl(entry.url),
                     ),
@@ -1632,7 +1619,6 @@ class _ShortcutTile extends StatelessWidget {
   final String faviconUrl;
   final String initial;
   final ThemeData theme;
-  final NeumorphicThemeData neuTheme;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
@@ -1642,7 +1628,6 @@ class _ShortcutTile extends StatelessWidget {
     required this.faviconUrl,
     required this.initial,
     required this.theme,
-    required this.neuTheme,
     required this.onTap,
     this.onLongPress,
   });
@@ -1656,7 +1641,7 @@ class _ShortcutTile extends StatelessWidget {
         width: 76,
         child: Column(
           children: [
-            Neumorphic(
+            AdaptiveNeu(
               style: NeumorphicStyle(
                 depth: 3,
                 intensity: 0.6,
@@ -1699,12 +1684,10 @@ class _ShortcutTile extends StatelessWidget {
 
 class _AddTile extends StatelessWidget {
   final ThemeData theme;
-  final NeumorphicThemeData neuTheme;
   final VoidCallback onTap;
 
   const _AddTile({
     required this.theme,
-    required this.neuTheme,
     required this.onTap,
   });
 
@@ -1716,7 +1699,7 @@ class _AddTile extends StatelessWidget {
         width: 76,
         child: Column(
           children: [
-            Neumorphic(
+            AdaptiveNeu(
               style: NeumorphicStyle(
                 depth: 3,
                 intensity: 0.6,
@@ -1749,20 +1732,18 @@ class _AddTile extends StatelessWidget {
 class _ErrorPageWidget extends StatelessWidget {
   final ({String icon, String title, String desc}) errorInfo;
   final VoidCallback onRetry;
-  final NeumorphicThemeData neuTheme;
   final ThemeData theme;
 
   const _ErrorPageWidget({
     required this.errorInfo,
     required this.onRetry,
-    required this.neuTheme,
     required this.theme,
   });
 
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: neuTheme.baseColor,
+      color: adaptiveBackground(context),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -1793,7 +1774,7 @@ class _ErrorPageWidget extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 28),
-              NeumorphicButton(
+              AdaptiveNeuButton(
                 onPressed: onRetry,
                 style: NeumorphicStyle(
                   depth: 4,

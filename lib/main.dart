@@ -13,6 +13,8 @@ import 'package:template_project/app/app.router.dart';
 import 'package:template_project/firebase_options.dart';
 import 'package:template_project/ui/common/components/loading_overlay.dart';
 import 'package:template_project/ui/common/repo/user_repo.dart';
+import 'package:template_project/ui/common/theme/app_theme.dart';
+import 'package:template_project/ui/common/utils/app_enums.dart';
 import 'package:template_project/ui/services/connectivity_service.dart';
 import 'package:template_project/ui/services/environment_service.dart';
 import 'package:template_project/ui/services/error_service.dart';
@@ -43,11 +45,8 @@ Future<void> main() async {
     );
   }
 
-  // Register Stacked-generated services (from app.dart annotations)
   await setupLocator();
 
-  // Register services that need constructor injection.
-  // These can't go in app.dart annotations because Stacked codegen only supports no-arg constructors.
   locator.registerLazySingleton(
       () => UserRepository(locator<FirestoreService>()));
   locator.registerLazySingleton(() => UserService(
@@ -129,105 +128,48 @@ void _setupSnackbarUi() {
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
-  static const _primary = Color.fromRGBO(0, 71, 153, 1);
-
   @override
   Widget build(BuildContext context) {
     return ViewModelBuilder<ThemeService>.reactive(
       disposeViewModel: false,
       viewModelBuilder: () => locator<ThemeService>(),
       builder: (context, themeService, _) {
-        return NeumorphicTheme(
+        final materialApp = MaterialApp(
+          debugShowCheckedModeBanner: false,
+          navigatorKey: StackedService.navigatorKey,
+          theme: themeService.isNeumorphic
+              ? AppTheme.neumorphicMaterialLight
+              : AppTheme.materialLight,
+          darkTheme: themeService.isNeumorphic
+              ? AppTheme.neumorphicMaterialDark
+              : AppTheme.materialDark,
           themeMode: themeService.themeMode,
-          theme: NeumorphicThemeData(
-            baseColor: const Color(0xFFEEEEEE),
-            accentColor: _primary,
-            depth: 4,
-            intensity: 0.65,
-          ),
-          darkTheme: NeumorphicThemeData(
-            baseColor: const Color(0xFF2D2D2D),
-            accentColor: _primary,
-            depth: 4,
-            intensity: 0.5,
-          ),
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            navigatorKey: StackedService.navigatorKey,
-            theme: _buildLightTheme(),
-            darkTheme: _buildDarkTheme(),
-            themeMode: themeService.themeMode,
-            initialRoute: Routes.startupView,
-            onGenerateRoute: StackedRouter().onGenerateRoute,
-            navigatorObservers: [StackedService.routeObserver],
-            builder: (context, child) {
-              return Stack(
-                children: [
-                  child!,
-                  const _GlobalConnectivityBanner(),
-                  const _GlobalLoadingOverlay(),
-                ],
-              );
-            },
-          ),
+          initialRoute: Routes.startupView,
+          onGenerateRoute: StackedRouter().onGenerateRoute,
+          navigatorObservers: [StackedService.routeObserver],
+          builder: (context, child) {
+            return Stack(
+              children: [
+                child!,
+                const _GlobalConnectivityBanner(),
+                const _GlobalLoadingOverlay(),
+              ],
+            );
+          },
         );
+
+        // Wrap with NeumorphicTheme only when the neumorphic style is active.
+        if (themeService.isNeumorphic) {
+          return NeumorphicTheme(
+            themeMode: themeService.themeMode,
+            theme: AppTheme.neumorphicLight,
+            darkTheme: AppTheme.neumorphicDark,
+            child: materialApp,
+          );
+        }
+
+        return materialApp;
       },
-    );
-  }
-
-  static ThemeData _buildLightTheme() {
-    const colorScheme = ColorScheme(
-      brightness: Brightness.light,
-      primary: _primary,
-      onPrimary: Colors.white,
-      primaryContainer: Colors.white,
-      onPrimaryContainer: Color(0xFFBBDEFB),
-      secondary: Colors.black,
-      onSecondary: Colors.white,
-      secondaryContainer: Color(0xFFB2DFDB),
-      onSecondaryContainer: Colors.black,
-      surface: Color(0xFFFFFFFF),
-      onSurface: Colors.black,
-      surfaceVariant: Color(0xFFEEEEEE),
-      onSurfaceVariant: Colors.black,
-      error: Color(0xFFB00020),
-      onError: Colors.white,
-      outline: Color(0xFFBDBDBD),
-      shadow: Color(0xFF000000),
-    );
-
-    return ThemeData(
-      colorScheme: colorScheme,
-      useMaterial3: true,
-      textTheme: Typography.blackCupertino,
-    );
-  }
-
-  static ThemeData _buildDarkTheme() {
-    const colorScheme = ColorScheme(
-      brightness: Brightness.dark,
-      primary: _primary,
-      onPrimary: Colors.black,
-      primaryContainer: Color(0xFF1565C0),
-      onPrimaryContainer: Colors.white,
-      secondary: Colors.white,
-      onSecondary: Colors.black,
-      secondaryContainer: Color(0xFF80DEEA),
-      onSecondaryContainer: Colors.black,
-      surface: Color(0xFF1E1E1E),
-      onSurface: Colors.white,
-      surfaceVariant: Color(0xFF37474F),
-      onSurfaceVariant: Colors.white,
-      error: Color(0xFFCF6679),
-      onError: Colors.black,
-      outline: Color(0xFF4A4A4A),
-      shadow: Color(0xFF000000),
-    );
-
-    return ThemeData(
-      colorScheme: colorScheme,
-      useMaterial3: true,
-      textTheme: Typography.whiteCupertino,
     );
   }
 }

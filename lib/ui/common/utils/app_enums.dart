@@ -1,3 +1,5 @@
+enum AppStyle { neumorphic, material }
+
 enum UserRole {
   devAdmin,
   admin,

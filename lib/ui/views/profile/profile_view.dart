@@ -3,6 +3,7 @@ import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
 import 'package:template_project/ui/common/components/custom_button.dart';
 import 'package:template_project/ui/common/components/custom_chip.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 import 'package:template_project/ui/views/profile/profile_viewmodel.dart';
 
 class ProfileView extends StackedView<ProfileViewModel> {
@@ -11,10 +12,9 @@ class ProfileView extends StackedView<ProfileViewModel> {
   @override
   Widget builder(BuildContext context, ProfileViewModel viewModel, Widget? child) {
     final theme = Theme.of(context);
-    final neuTheme = NeumorphicTheme.currentTheme(context);
 
     return Scaffold(
-      backgroundColor: neuTheme.baseColor,
+      backgroundColor: adaptiveBackground(context),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -66,7 +66,7 @@ class ProfileView extends StackedView<ProfileViewModel> {
               const SizedBox(height: 24),
 
               // Edit Profile
-              Neumorphic(
+              AdaptiveNeu(
                 style: NeumorphicStyle(
                   depth: 2,
                   intensity: 0.6,
@@ -94,7 +94,7 @@ class ProfileView extends StackedView<ProfileViewModel> {
               const SizedBox(height: 12),
 
               // Dark Mode Toggle
-              Neumorphic(
+              AdaptiveNeu(
                 style: NeumorphicStyle(
                   depth: 2,
                   intensity: 0.6,
@@ -126,7 +126,7 @@ class ProfileView extends StackedView<ProfileViewModel> {
               // Session Status
               if (viewModel.isSessionActive) ...[
                 const SizedBox(height: 12),
-                Neumorphic(
+                AdaptiveNeu(
                   style: NeumorphicStyle(
                     depth: 2,
                     intensity: 0.6,
@@ -159,7 +159,7 @@ class ProfileView extends StackedView<ProfileViewModel> {
               // Offline Banner
               if (!viewModel.isOnline) ...[
                 const SizedBox(height: 12),
-                Neumorphic(
+                AdaptiveNeu(
                   style: NeumorphicStyle(
                     depth: -2,
                     intensity: 0.5,

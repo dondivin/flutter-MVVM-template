@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 
 class NeumorphicTabBar extends StatefulWidget {
   final List<String> tabs;
@@ -26,8 +27,68 @@ class _NeumorphicTabBarState extends State<NeumorphicTabBar> {
     _currentIndex = widget.initialIndex;
   }
 
+  void _onTap(int index) {
+    setState(() => _currentIndex = index);
+    widget.onTabChanged?.call(index);
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (!isNeumorphicStyle) {
+      return _buildMaterialTabs(context);
+    }
+    return _buildNeumorphicTabs(context);
+  }
+
+  Widget _buildMaterialTabs(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.4),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      padding: const EdgeInsets.all(4),
+      child: Row(
+        children: List.generate(widget.tabs.length, (index) {
+          final isSelected = _currentIndex == index;
+          return Expanded(
+            child: GestureDetector(
+              onTap: () => _onTap(index),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.easeInOut,
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: isSelected ? theme.colorScheme.surface : Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: isSelected
+                      ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4, offset: const Offset(0, 2))]
+                      : null,
+                ),
+                child: Center(
+                  child: AnimatedDefaultTextStyle(
+                    duration: const Duration(milliseconds: 250),
+                    style: TextStyle(
+                      color: isSelected ? theme.colorScheme.primary : theme.hintColor,
+                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontSize: 14,
+                    ),
+                    child: Text(
+                      widget.tabs[index],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _buildNeumorphicTabs(BuildContext context) {
     final theme = NeumorphicTheme.currentTheme(context);
     final textColor = theme.defaultTextColor ??
         Theme.of(context).textTheme.bodyLarge?.color ??
@@ -47,10 +108,7 @@ class _NeumorphicTabBarState extends State<NeumorphicTabBar> {
           final isSelected = _currentIndex == index;
           return Expanded(
             child: GestureDetector(
-              onTap: () {
-                setState(() => _currentIndex = index);
-                widget.onTabChanged?.call(index);
-              },
+              onTap: () => _onTap(index),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeInOut,

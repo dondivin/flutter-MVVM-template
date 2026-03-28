@@ -1,7 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:template_project/ui/common/model/football_match_model.dart';
 import 'package:template_project/ui/common/model/match_detail_model.dart';
+import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
 
 class MatchDetailSheet extends StatelessWidget {
   final MatchDetailModel detail;
@@ -11,14 +13,13 @@ class MatchDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final neuTheme = NeumorphicTheme.currentTheme(context);
     final screenHeight = MediaQuery.of(context).size.height;
     final match = detail.match;
 
     return Container(
       height: screenHeight * 0.9,
       decoration: BoxDecoration(
-        color: neuTheme.baseColor,
+        color: adaptiveBackground(context),
         borderRadius:
             const BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -267,7 +268,7 @@ class MatchDetailSheet extends StatelessWidget {
   Widget _h2hRow(ThemeData theme, HeadToHead h) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Neumorphic(
+      child: AdaptiveNeu(
         style: NeumorphicStyle(
           depth: 2,
           intensity: 0.5,
@@ -547,7 +548,7 @@ class MatchDetailSheet extends StatelessWidget {
         ),
         ...detail.odds.map((o) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: Neumorphic(
+              child: AdaptiveNeu(
                 style: NeumorphicStyle(
                   depth: 2,
                   intensity: 0.4,
