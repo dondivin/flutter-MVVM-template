@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/model/app_settings_model.dart';
-import 'package:template_project/ui/services/firestore_timeout.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/common/model/app_settings_model.dart';
+import 'package:fileshare/ui/services/firestore_timeout.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class AppSettingsService with ListenableServiceMixin {
   final _firestore = FirebaseFirestore.instance;

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/components/custom_button.dart';
-import 'package:template_project/ui/common/components/custom_chip.dart';
-import 'package:template_project/ui/views/profile/profile_viewmodel.dart';
+import 'package:fileshare/ui/common/components/custom_button.dart';
+import 'package:fileshare/ui/common/components/custom_chip.dart';
+import 'package:fileshare/ui/views/profile/profile_viewmodel.dart';
 
 class ProfileView extends StackedView<ProfileViewModel> {
   const ProfileView({super.key});

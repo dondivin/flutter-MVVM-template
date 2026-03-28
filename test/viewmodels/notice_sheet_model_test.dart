@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template_project/app/app.locator.dart';
+import 'package:fileshare/app/app.locator.dart';
 
 import '../helpers/test_helpers.dart';
 

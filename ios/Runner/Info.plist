@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Template</string>
+	<string>File Share</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>template_project</string>
+	<string>fileshare</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -45,5 +45,48 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+
+	<!-- Storage / Media access -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>File Share needs access to your photo library to browse and share photos and videos with nearby devices.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>File Share needs permission to save received photos and videos to your library.</string>
+
+	<!-- Camera (if needed for QR scanning) -->
+	<key>NSCameraUsageDescription</key>
+	<string>File Share uses the camera to scan QR codes for quick device pairing.</string>
+
+	<!-- Microphone (video recording) -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>File Share needs microphone access for video recording features.</string>
+
+	<!-- Local Network (P2P file transfer) -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>File Share uses your local network to discover nearby devices and transfer files directly between them.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_fileshare._tcp</string>
+	</array>
+
+	<!-- Bluetooth (Nearby device discovery) -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>File Share uses Bluetooth to discover and connect to nearby devices for file sharing.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>File Share uses Bluetooth to discover and connect to nearby devices for file sharing.</string>
+
+	<!-- Location (required for WiFi Direct discovery) -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>File Share needs your location to discover nearby devices for file sharing. Your location is never stored or shared.</string>
+
+	<!-- Background audio playback -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>fetch</string>
+	</array>
+
+	<!-- Music library access -->
+	<key>NSAppleMusicUsageDescription</key>
+	<string>File Share needs access to your music library to browse and play your audio files.</string>
 </dict>
 </plist>

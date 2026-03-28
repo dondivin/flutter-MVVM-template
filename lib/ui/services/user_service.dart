@@ -1,8 +1,8 @@
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/model/user_model.dart';
-import 'package:template_project/ui/common/repo/user_repo.dart';
-import 'package:template_project/ui/services/logger_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/ui/common/model/user_model.dart';
+import 'package:fileshare/ui/common/repo/user_repo.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
 
 class UserService with ListenableServiceMixin {
   final UserRepository _userRepo;

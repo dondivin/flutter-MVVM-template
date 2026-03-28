@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/utils/snackbar_helper.dart';
-import 'package:template_project/ui/common/utils/validators.dart';
-import 'package:template_project/ui/services/authentication_service.dart';
-import 'package:template_project/ui/services/session_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/app/app.router.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/utils/snackbar_helper.dart';
+import 'package:fileshare/ui/common/utils/validators.dart';
+import 'package:fileshare/ui/services/authentication_service.dart';
+import 'package:fileshare/ui/services/session_service.dart';
+import 'package:fileshare/ui/services/user_service.dart';
 
 class LoginViewModel extends AppBaseViewModel {
   final _authService = locator<AuthenticationService>();

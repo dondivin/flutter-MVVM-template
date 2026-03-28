@@ -1,16 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/components/collapse_card.dart';
-import 'package:template_project/ui/common/components/custom_chip.dart';
-import 'package:template_project/ui/common/components/info_card.dart';
-import 'package:template_project/ui/common/components/logo_component.dart';
-import 'package:template_project/ui/common/components/neumorphic_bottom_nav.dart';
-import 'package:template_project/ui/common/components/skeleton_loader.dart';
-import 'package:template_project/ui/common/components/tween_animation_wrapper.dart';
-import 'package:template_project/ui/views/home/home_viewmodel.dart';
-import 'package:template_project/ui/views/profile/profile_view.dart';
-import 'package:template_project/ui/views/settings/settings_view.dart';
+import 'package:fileshare/ui/common/components/neumorphic_bottom_nav.dart';
+import 'package:fileshare/ui/common/components/tween_animation_wrapper.dart';
+import 'package:fileshare/ui/views/files/file_browser_view.dart';
+import 'package:fileshare/ui/views/home/home_viewmodel.dart';
+import 'package:fileshare/ui/views/music_library/music_library_view.dart';
+import 'package:fileshare/ui/views/profile/profile_view.dart';
+import 'package:fileshare/ui/views/video_library/video_library_view.dart';
 
 class HomeView extends StackedView<HomeViewModel> {
   const HomeView({super.key});
@@ -19,14 +15,18 @@ class HomeView extends StackedView<HomeViewModel> {
   Widget builder(BuildContext context, HomeViewModel viewModel, Widget? child) {
     return NeumorphicScaffold(
       items: const [
-        NeumorphicNavItem(icon: Icons.home_rounded, label: 'Home'),
-        NeumorphicNavItem(icon: Icons.person_rounded, label: 'Profile'),
-        NeumorphicNavItem(icon: Icons.settings_rounded, label: 'Settings'),
+        NeumorphicNavItem(icon: Icons.swap_horiz_rounded, label: 'Transfer'),
+        NeumorphicNavItem(icon: Icons.folder_rounded, label: 'Files'),
+        NeumorphicNavItem(icon: Icons.videocam_rounded, label: 'Video'),
+        NeumorphicNavItem(icon: Icons.music_note_rounded, label: 'Music'),
+        NeumorphicNavItem(icon: Icons.person_rounded, label: 'Me'),
       ],
       views: [
-        _HomeContent(viewModel: viewModel),
+        _TransferHub(viewModel: viewModel),
+        const FileBrowserView(),
+        const VideoLibraryView(),
+        const MusicLibraryView(),
         const ProfileView(),
-        const SettingsView(),
       ],
       onTabChanged: viewModel.setCurrentTab,
     );
@@ -39,9 +39,9 @@ class HomeView extends StackedView<HomeViewModel> {
   void onViewModelReady(HomeViewModel viewModel) => viewModel.initialise();
 }
 
-class _HomeContent extends StatelessWidget {
+class _TransferHub extends StatelessWidget {
   final HomeViewModel viewModel;
-  const _HomeContent({required this.viewModel});
+  const _TransferHub({required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -51,85 +51,34 @@ class _HomeContent extends StatelessWidget {
     return Scaffold(
       backgroundColor: neuTheme.baseColor,
       body: SafeArea(
-        child: viewModel.isLoadingData
-            ? _buildSkeleton()
-            : SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TweenAnimatedWrapper(
-                      delay: const Duration(milliseconds: 100),
-                      child: _buildHeader(theme),
-                    ),
-                    const SizedBox(height: 20),
-                    TweenAnimatedWrapper(
-                      delay: const Duration(milliseconds: 200),
-                      child: _buildTagSection(theme),
-                    ),
-                    const SizedBox(height: 20),
-                    TweenAnimatedWrapper(
-                      delay: const Duration(milliseconds: 300),
-                      child: _buildInfoCards(theme),
-                    ),
-                    const SizedBox(height: 20),
-                    TweenAnimatedWrapper(
-                      delay: const Duration(milliseconds: 400),
-                      child: _buildCollapsibleSection(theme),
-                    ),
-                    const SizedBox(height: 20),
-                    TweenAnimatedWrapper(
-                      delay: const Duration(milliseconds: 500),
-                      child: _buildQuickActions(theme),
-                    ),
-                    const SizedBox(height: 24),
-                  ],
-                ),
-              ),
-      ),
-    );
-  }
-
-  Widget _buildSkeleton() {
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 8),
-          Row(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SkeletonLine(width: 120, height: 14),
-                    SizedBox(height: 8),
-                    SkeletonLine(width: 180, height: 20),
-                  ],
-                ),
+              TweenAnimatedWrapper(
+                delay: const Duration(milliseconds: 100),
+                child: _buildHeader(theme),
               ),
-              const SizedBox(width: 12),
-              const SkeletonCircle(size: 44),
+              const SizedBox(height: 24),
+              TweenAnimatedWrapper(
+                delay: const Duration(milliseconds: 200),
+                child: _buildTransferButtons(theme),
+              ),
+              const SizedBox(height: 28),
+              TweenAnimatedWrapper(
+                delay: const Duration(milliseconds: 300),
+                child: _buildQuickActions(theme),
+              ),
+              const SizedBox(height: 28),
+              TweenAnimatedWrapper(
+                delay: const Duration(milliseconds: 400),
+                child: _buildRecentTransfers(theme),
+              ),
+              const SizedBox(height: 24),
             ],
           ),
-          const SizedBox(height: 24),
-          const Row(
-            children: [
-              SkeletonLine(width: 70, height: 28, borderRadius: 14),
-              SizedBox(width: 8),
-              SkeletonLine(width: 80, height: 28, borderRadius: 14),
-              SizedBox(width: 8),
-              SkeletonLine(width: 90, height: 28, borderRadius: 14),
-            ],
-          ),
-          const SizedBox(height: 24),
-          const SkeletonCard(height: 140),
-          const SizedBox(height: 12),
-          const SkeletonCard(height: 140),
-          const SizedBox(height: 24),
-          const SkeletonLine(width: double.infinity, height: 60, borderRadius: 12),
-        ],
+        ),
       ),
     );
   }
@@ -137,24 +86,27 @@ class _HomeContent extends StatelessWidget {
   Widget _buildHeader(ThemeData theme) {
     return Row(
       children: [
-        const LogoComponent(width: 40, height: 40),
-        const SizedBox(width: 12),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.primary.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Icon(Icons.share_rounded, color: theme.colorScheme.primary, size: 28),
+        ),
+        const SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 '${viewModel.userGreeting},',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.hintColor,
-                ),
+                style: theme.textTheme.bodyLarge?.copyWith(color: theme.hintColor),
               ),
               const SizedBox(height: 2),
               Text(
                 viewModel.userName,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -168,118 +120,38 @@ class _HomeContent extends StatelessWidget {
             ),
             child: Text(
               viewModel.envLabel,
-              style: TextStyle(
-                color: Colors.orange.shade800,
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-              ),
+              style: TextStyle(color: Colors.orange.shade800, fontSize: 11, fontWeight: FontWeight.w700),
             ),
           ),
-        const SizedBox(width: 8),
-        CircleAvatar(
-          radius: 22,
-          backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
-          child: Icon(Icons.person, color: theme.colorScheme.primary),
-        ),
       ],
     );
   }
 
-  Widget _buildTagSection(ThemeData theme) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildTransferButtons(ThemeData theme) {
+    return Row(
       children: [
-        Text(
-          'Tech Stack',
-          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+        Expanded(
+          child: _TransferButton(
+            icon: Icons.upload_rounded,
+            label: 'Send',
+            subtitle: 'Share files',
+            color: theme.colorScheme.primary,
+            onTap: () {
+              // Will navigate to device discovery in send mode
+            },
+          ),
         ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: viewModel.tags
-              .map((tag) => CustomChip(
-                    label: tag,
-                    icon: Icons.code_rounded,
-                    onTap: () {},
-                    onDeleted: () => viewModel.removeTag(tag),
-                  ))
-              .toList(),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildInfoCards(ThemeData theme) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Recent Activity',
-          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 10),
-        InfoCard(
-          title: 'Project Template',
-          subtitle: 'Stacked + Neumorphic',
-          description:
-              'A production-ready Flutter template with authentication, connectivity, session management, and full UI component library.',
-          statusText: 'Active',
-          statusColor: Colors.green,
-          showTimeago: true,
-          timeAgo: DateTime.now().subtract(const Duration(hours: 2)),
-          buttonText: 'View Details',
-          onPressed: () {},
-        ),
-        const SizedBox(height: 12),
-        InfoCard(
-          title: 'Firebase Integration',
-          subtitle: 'Auth + Firestore',
-          description: 'Email/password and Google sign-in with Firestore user storage.',
-          statusText: 'Setup',
-          statusColor: Colors.orange,
-          date: 'Run flutterfire configure',
-          onPressed: () {},
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCollapsibleSection(ThemeData theme) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'App Info',
-          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 10),
-        CollapsibleCard(
-          title: 'Architecture Overview',
-          subtitle: 'Stacked MVVM pattern',
-          initiallyExpanded: true,
-          children: [
-            Text(
-              'This template uses Stacked architecture with reactive ViewModels, '
-              'dependency injection via GetIt, and service-based business logic.',
-              style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        CollapsibleCard(
-          title: 'Available Services',
-          subtitle: 'Tap to expand',
-          children: [
-            _ServiceRow(name: 'Authentication', icon: Icons.lock_outline),
-            _ServiceRow(name: 'Connectivity', icon: Icons.wifi_rounded),
-            _ServiceRow(name: 'Session', icon: Icons.timer_outlined),
-            _ServiceRow(name: 'Notifications', icon: Icons.notifications_outlined),
-            _ServiceRow(name: 'Shared Preferences', icon: Icons.storage_rounded),
-            _ServiceRow(name: 'Theme', icon: Icons.palette_outlined),
-            _ServiceRow(name: 'Logger', icon: Icons.description_outlined),
-            _ServiceRow(name: 'Error Handling', icon: Icons.error_outline),
-          ],
+        const SizedBox(width: 16),
+        Expanded(
+          child: _TransferButton(
+            icon: Icons.download_rounded,
+            label: 'Receive',
+            subtitle: 'Get files',
+            color: const Color(0xFF4CAF50),
+            onTap: () {
+              // Will navigate to device discovery in receive mode
+            },
+          ),
         ),
       ],
     );
@@ -297,38 +169,135 @@ class _HomeContent extends StatelessWidget {
         Row(
           children: [
             _QuickActionButton(
-                icon: Icons.language_rounded,
-                label: 'Browser',
-                onTap: () => viewModel.openBrowser()),
-            const SizedBox(width: 12),
-            _QuickActionButton(icon: Icons.add_rounded, label: 'New', onTap: () {}),
-            const SizedBox(width: 12),
-            _QuickActionButton(icon: Icons.search_rounded, label: 'Search', onTap: () {}),
+              icon: Icons.qr_code_scanner_rounded,
+              label: 'QR Scan',
+              onTap: () {},
+            ),
             const SizedBox(width: 12),
             _QuickActionButton(
-                icon: Icons.notifications_rounded, label: 'Alerts', onTap: () {}),
+              icon: Icons.language_rounded,
+              label: 'Browser',
+              onTap: () => viewModel.openBrowser(),
+            ),
+            const SizedBox(width: 12),
+            _QuickActionButton(
+              icon: Icons.cloud_upload_rounded,
+              label: 'Cloud',
+              onTap: () {},
+            ),
+            const SizedBox(width: 12),
+            _QuickActionButton(
+              icon: Icons.history_rounded,
+              label: 'History',
+              onTap: () {},
+            ),
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRecentTransfers(ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              'Recent Transfers',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: () {},
+              child: Text('See All', style: TextStyle(color: theme.colorScheme.primary, fontSize: 13)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Neumorphic(
+          style: NeumorphicStyle(
+            depth: -2,
+            intensity: 0.5,
+            boxShape: NeumorphicBoxShape.roundRect(BorderRadius.circular(16)),
+          ),
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              Icon(Icons.swap_horiz_rounded, size: 48, color: theme.hintColor.withValues(alpha: 0.4)),
+              const SizedBox(height: 12),
+              Text(
+                'No transfers yet',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.hintColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Tap Send or Receive to start sharing files',
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
-class _ServiceRow extends StatelessWidget {
-  final String name;
+class _TransferButton extends StatelessWidget {
   final IconData icon;
-  const _ServiceRow({required this.name, required this.icon});
+  final String label;
+  final String subtitle;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _TransferButton({
+    required this.icon,
+    required this.label,
+    required this.subtitle,
+    required this.color,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+    return NeumorphicButton(
+      onPressed: onTap,
+      style: NeumorphicStyle(
+        depth: 5,
+        intensity: 0.65,
+        boxShape: NeumorphicBoxShape.roundRect(BorderRadius.circular(20)),
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
+      child: Column(
         children: [
-          Icon(icon, size: 18, color: theme.colorScheme.primary),
-          const SizedBox(width: 10),
-          Text(name, style: theme.textTheme.bodyMedium),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: color, size: 32),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            style: TextStyle(
+              fontSize: 12,
+              color: Theme.of(context).hintColor,
+            ),
+          ),
         ],
       ),
     );
@@ -349,7 +318,6 @@ class _QuickActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
     return Expanded(
       child: NeumorphicButton(
         onPressed: onTap,
@@ -363,10 +331,7 @@ class _QuickActionButton extends StatelessWidget {
           children: [
             Icon(icon, color: theme.colorScheme.primary, size: 24),
             const SizedBox(height: 6),
-            Text(
-              label,
-              style: TextStyle(fontSize: 11, color: theme.hintColor),
-            ),
+            Text(label, style: TextStyle(fontSize: 11, color: theme.hintColor)),
           ],
         ),
       ),

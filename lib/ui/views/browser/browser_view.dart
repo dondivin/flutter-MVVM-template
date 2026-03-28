@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/components/tween_animation_wrapper.dart';
-import 'package:template_project/ui/common/model/browser_tab_model.dart';
-import 'package:template_project/ui/services/browser_service.dart';
-import 'package:template_project/ui/views/browser/browser_viewmodel.dart';
+import 'package:fileshare/ui/common/components/tween_animation_wrapper.dart';
+import 'package:fileshare/ui/common/model/browser_tab_model.dart';
+import 'package:fileshare/ui/services/browser_service.dart';
+import 'package:fileshare/ui/views/browser/browser_viewmodel.dart';
 
 class BrowserView extends StackedView<BrowserViewModel> {
   final String? initialUrl;

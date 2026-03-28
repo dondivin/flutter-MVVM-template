@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class AppException implements Exception {
   final String message;

@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/model/browser_tab_model.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/common/model/browser_tab_model.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class BrowserService with ListenableServiceMixin {
   static const String homePageUrl = 'about:home';

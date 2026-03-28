@@ -1,6 +1,6 @@
 {
-    "name": "Template",
-    "short_name": "Template",
+    "name": "File Share",
+    "short_name": "File Share",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -20,6 +20,7 @@ import '../ui/services/connectivity_service.dart';
 import '../ui/services/firestore_service.dart';
 import '../ui/services/http_service.dart';
 import '../ui/services/loading_service.dart';
+import '../ui/services/local_db_service.dart';
 import '../ui/services/media_upload_service.dart';
 import '../ui/services/notification_service.dart';
 import '../ui/services/permission_service.dart';
@@ -53,4 +54,5 @@ Future<void> setupLocator(
   locator.registerLazySingleton(() => PermissionService());
   locator.registerLazySingleton(() => LoadingService());
   locator.registerLazySingleton(() => BrowserService());
+  locator.registerLazySingleton(() => LocalDbService());
 }

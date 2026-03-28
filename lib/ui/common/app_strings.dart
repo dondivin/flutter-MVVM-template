@@ -1,4 +1,4 @@
-const String ksAppName = 'Template App';
+const String ksAppName = 'File Share App';
 const String ksHomeBottomSheetTitle = 'Build Great Apps!';
 const String ksHomeBottomSheetDescription =
-    'Stacked + Neumorphic template for rapid app development.';
+    'Stacked + Neumorphic File Share for rapid app development.';

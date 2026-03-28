@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/components/custom_button.dart';
-import 'package:template_project/ui/common/components/neumorphic_select.dart';
-import 'package:template_project/ui/common/components/neumorphic_tab_bar.dart';
-import 'package:template_project/ui/views/settings/settings_viewmodel.dart';
+import 'package:fileshare/ui/common/components/custom_button.dart';
+import 'package:fileshare/ui/common/components/neumorphic_select.dart';
+import 'package:fileshare/ui/common/components/neumorphic_tab_bar.dart';
+import 'package:fileshare/ui/views/settings/settings_viewmodel.dart';
 
 class SettingsView extends StackedView<SettingsViewModel> {
   const SettingsView({super.key});

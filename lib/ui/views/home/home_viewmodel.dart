@@ -1,12 +1,11 @@
 import 'package:stacked/stacked.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/model/user_model.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/environment_service.dart';
-import 'package:template_project/ui/services/session_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/app/app.router.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/model/user_model.dart';
+import 'package:fileshare/ui/services/environment_service.dart';
+import 'package:fileshare/ui/services/session_service.dart';
+import 'package:fileshare/ui/services/user_service.dart';
 
 class HomeViewModel extends AppBaseViewModel {
   final _userService = locator<UserService>();
@@ -14,12 +13,6 @@ class HomeViewModel extends AppBaseViewModel {
 
   int _currentTabIndex = 0;
   int get currentTabIndex => _currentTabIndex;
-
-  bool _isLoadingData = true;
-  bool get isLoadingData => _isLoadingData;
-
-  final List<String> _tags = ['Flutter', 'Stacked', 'Neumorphic', 'Firebase', 'Template'];
-  List<String> get tags => _tags;
 
   AppUser? get currentUser => _userService.currentUser;
   String get userName => currentUser?.name ?? 'User';
@@ -45,20 +38,7 @@ class HomeViewModel extends AppBaseViewModel {
     rebuildUi();
   }
 
-  Future<void> initialise() async {
-    _isLoadingData = true;
-    rebuildUi();
-
-    await Future.delayed(const Duration(milliseconds: 1200));
-
-    _isLoadingData = false;
-    rebuildUi();
-  }
-
-  void removeTag(String tag) {
-    _tags.remove(tag);
-    rebuildUi();
-  }
+  Future<void> initialise() async {}
 
   void openBrowser({String? url}) {
     navigationService.navigateToBrowserView(initialUrl: url);

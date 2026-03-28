@@ -6,17 +6,23 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:flutter/material.dart' as _i9;
+import 'package:fileshare/ui/common/model/file_item_model.dart' as _i13;
+import 'package:fileshare/ui/views/browser/browser_view.dart' as _i8;
+import 'package:fileshare/ui/views/files/file_category_view.dart' as _i9;
+import 'package:fileshare/ui/views/home/home_view.dart' as _i5;
+import 'package:fileshare/ui/views/login/login_view.dart' as _i3;
+import 'package:fileshare/ui/views/music_library/music_library_view.dart'
+    as _i11;
+import 'package:fileshare/ui/views/profile/profile_view.dart' as _i6;
+import 'package:fileshare/ui/views/register/register_view.dart' as _i4;
+import 'package:fileshare/ui/views/settings/settings_view.dart' as _i7;
+import 'package:fileshare/ui/views/startup/startup_view.dart' as _i2;
+import 'package:fileshare/ui/views/video_library/video_library_view.dart'
+    as _i10;
+import 'package:flutter/material.dart' as _i12;
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart' as _i1;
-import 'package:stacked_services/stacked_services.dart' as _i10;
-import 'package:template_project/ui/views/browser/browser_view.dart' as _i8;
-import 'package:template_project/ui/views/home/home_view.dart' as _i5;
-import 'package:template_project/ui/views/login/login_view.dart' as _i3;
-import 'package:template_project/ui/views/profile/profile_view.dart' as _i6;
-import 'package:template_project/ui/views/register/register_view.dart' as _i4;
-import 'package:template_project/ui/views/settings/settings_view.dart' as _i7;
-import 'package:template_project/ui/views/startup/startup_view.dart' as _i2;
+import 'package:stacked_services/stacked_services.dart' as _i14;
 
 class Routes {
   static const startupView = '/';
@@ -33,6 +39,12 @@ class Routes {
 
   static const browserView = '/browser-view';
 
+  static const fileCategoryView = '/file-category-view';
+
+  static const videoLibraryView = '/video-library-view';
+
+  static const musicLibraryView = '/music-library-view';
+
   static const all = <String>{
     startupView,
     loginView,
@@ -41,6 +53,9 @@ class Routes {
     profileView,
     settingsView,
     browserView,
+    fileCategoryView,
+    videoLibraryView,
+    musicLibraryView,
   };
 }
 
@@ -74,6 +89,18 @@ class StackedRouter extends _i1.RouterBase {
       Routes.browserView,
       page: _i8.BrowserView,
     ),
+    _i1.RouteDef(
+      Routes.fileCategoryView,
+      page: _i9.FileCategoryView,
+    ),
+    _i1.RouteDef(
+      Routes.videoLibraryView,
+      page: _i10.VideoLibraryView,
+    ),
+    _i1.RouteDef(
+      Routes.musicLibraryView,
+      page: _i11.MusicLibraryView,
+    ),
   ];
 
   final _pagesMap = <Type, _i1.StackedRouteFactory>{
@@ -81,7 +108,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<StartupViewArguments>(
         orElse: () => const StartupViewArguments(),
       );
-      return _i9.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => _i2.StartupView(key: args.key),
         settings: data,
       );
@@ -90,7 +117,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<LoginViewArguments>(
         orElse: () => const LoginViewArguments(),
       );
-      return _i9.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => _i3.LoginView(key: args.key),
         settings: data,
       );
@@ -99,7 +126,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<RegisterViewArguments>(
         orElse: () => const RegisterViewArguments(),
       );
-      return _i9.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => _i4.RegisterView(key: args.key),
         settings: data,
       );
@@ -108,7 +135,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<HomeViewArguments>(
         orElse: () => const HomeViewArguments(),
       );
-      return _i9.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => _i5.HomeView(key: args.key),
         settings: data,
       );
@@ -117,7 +144,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<ProfileViewArguments>(
         orElse: () => const ProfileViewArguments(),
       );
-      return _i9.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => _i6.ProfileView(key: args.key),
         settings: data,
       );
@@ -126,7 +153,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<SettingsViewArguments>(
         orElse: () => const SettingsViewArguments(),
       );
-      return _i9.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => _i7.SettingsView(key: args.key),
         settings: data,
       );
@@ -135,9 +162,35 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<BrowserViewArguments>(
         orElse: () => const BrowserViewArguments(),
       );
-      return _i9.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i8.BrowserView(key: args.key, initialUrl: args.initialUrl),
+        settings: data,
+      );
+    },
+    _i9.FileCategoryView: (data) {
+      final args = data.getArgs<FileCategoryViewArguments>(nullOk: false);
+      return _i12.MaterialPageRoute<dynamic>(
+        builder: (context) =>
+            _i9.FileCategoryView(key: args.key, category: args.category),
+        settings: data,
+      );
+    },
+    _i10.VideoLibraryView: (data) {
+      final args = data.getArgs<VideoLibraryViewArguments>(
+        orElse: () => const VideoLibraryViewArguments(),
+      );
+      return _i12.MaterialPageRoute<dynamic>(
+        builder: (context) => _i10.VideoLibraryView(key: args.key),
+        settings: data,
+      );
+    },
+    _i11.MusicLibraryView: (data) {
+      final args = data.getArgs<MusicLibraryViewArguments>(
+        orElse: () => const MusicLibraryViewArguments(),
+      );
+      return _i12.MaterialPageRoute<dynamic>(
+        builder: (context) => _i11.MusicLibraryView(key: args.key),
         settings: data,
       );
     },
@@ -153,7 +206,7 @@ class StackedRouter extends _i1.RouterBase {
 class StartupViewArguments {
   const StartupViewArguments({this.key});
 
-  final _i9.Key? key;
+  final _i12.Key? key;
 
   @override
   String toString() {
@@ -175,7 +228,7 @@ class StartupViewArguments {
 class LoginViewArguments {
   const LoginViewArguments({this.key});
 
-  final _i9.Key? key;
+  final _i12.Key? key;
 
   @override
   String toString() {
@@ -197,7 +250,7 @@ class LoginViewArguments {
 class RegisterViewArguments {
   const RegisterViewArguments({this.key});
 
-  final _i9.Key? key;
+  final _i12.Key? key;
 
   @override
   String toString() {
@@ -219,7 +272,7 @@ class RegisterViewArguments {
 class HomeViewArguments {
   const HomeViewArguments({this.key});
 
-  final _i9.Key? key;
+  final _i12.Key? key;
 
   @override
   String toString() {
@@ -241,7 +294,7 @@ class HomeViewArguments {
 class ProfileViewArguments {
   const ProfileViewArguments({this.key});
 
-  final _i9.Key? key;
+  final _i12.Key? key;
 
   @override
   String toString() {
@@ -263,7 +316,7 @@ class ProfileViewArguments {
 class SettingsViewArguments {
   const SettingsViewArguments({this.key});
 
-  final _i9.Key? key;
+  final _i12.Key? key;
 
   @override
   String toString() {
@@ -288,7 +341,7 @@ class BrowserViewArguments {
     this.initialUrl,
   });
 
-  final _i9.Key? key;
+  final _i12.Key? key;
 
   final String? initialUrl;
 
@@ -309,9 +362,80 @@ class BrowserViewArguments {
   }
 }
 
-extension NavigatorStateExtension on _i10.NavigationService {
+class FileCategoryViewArguments {
+  const FileCategoryViewArguments({
+    this.key,
+    required this.category,
+  });
+
+  final _i12.Key? key;
+
+  final _i13.FileCategory category;
+
+  @override
+  String toString() {
+    return '{"key": "$key", "category": "$category"}';
+  }
+
+  @override
+  bool operator ==(covariant FileCategoryViewArguments other) {
+    if (identical(this, other)) return true;
+    return other.key == key && other.category == category;
+  }
+
+  @override
+  int get hashCode {
+    return key.hashCode ^ category.hashCode;
+  }
+}
+
+class VideoLibraryViewArguments {
+  const VideoLibraryViewArguments({this.key});
+
+  final _i12.Key? key;
+
+  @override
+  String toString() {
+    return '{"key": "$key"}';
+  }
+
+  @override
+  bool operator ==(covariant VideoLibraryViewArguments other) {
+    if (identical(this, other)) return true;
+    return other.key == key;
+  }
+
+  @override
+  int get hashCode {
+    return key.hashCode;
+  }
+}
+
+class MusicLibraryViewArguments {
+  const MusicLibraryViewArguments({this.key});
+
+  final _i12.Key? key;
+
+  @override
+  String toString() {
+    return '{"key": "$key"}';
+  }
+
+  @override
+  bool operator ==(covariant MusicLibraryViewArguments other) {
+    if (identical(this, other)) return true;
+    return other.key == key;
+  }
+
+  @override
+  int get hashCode {
+    return key.hashCode;
+  }
+}
+
+extension NavigatorStateExtension on _i14.NavigationService {
   Future<dynamic> navigateToStartupView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -327,7 +451,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> navigateToLoginView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -343,7 +467,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> navigateToRegisterView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -359,7 +483,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> navigateToHomeView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -375,7 +499,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> navigateToProfileView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -391,7 +515,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> navigateToSettingsView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -407,7 +531,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> navigateToBrowserView({
-    _i9.Key? key,
+    _i12.Key? key,
     String? initialUrl,
     int? routerId,
     bool preventDuplicates = true,
@@ -423,8 +547,57 @@ extension NavigatorStateExtension on _i10.NavigationService {
         transition: transition);
   }
 
+  Future<dynamic> navigateToFileCategoryView({
+    _i12.Key? key,
+    required _i13.FileCategory category,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return navigateTo<dynamic>(Routes.fileCategoryView,
+        arguments: FileCategoryViewArguments(key: key, category: category),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
+  Future<dynamic> navigateToVideoLibraryView({
+    _i12.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return navigateTo<dynamic>(Routes.videoLibraryView,
+        arguments: VideoLibraryViewArguments(key: key),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
+  Future<dynamic> navigateToMusicLibraryView({
+    _i12.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return navigateTo<dynamic>(Routes.musicLibraryView,
+        arguments: MusicLibraryViewArguments(key: key),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
   Future<dynamic> replaceWithStartupView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -440,7 +613,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> replaceWithLoginView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -456,7 +629,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> replaceWithRegisterView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -472,7 +645,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> replaceWithHomeView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -488,7 +661,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> replaceWithProfileView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -504,7 +677,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> replaceWithSettingsView({
-    _i9.Key? key,
+    _i12.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -520,7 +693,7 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }
 
   Future<dynamic> replaceWithBrowserView({
-    _i9.Key? key,
+    _i12.Key? key,
     String? initialUrl,
     int? routerId,
     bool preventDuplicates = true,
@@ -530,6 +703,55 @@ extension NavigatorStateExtension on _i10.NavigationService {
   }) async {
     return replaceWith<dynamic>(Routes.browserView,
         arguments: BrowserViewArguments(key: key, initialUrl: initialUrl),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
+  Future<dynamic> replaceWithFileCategoryView({
+    _i12.Key? key,
+    required _i13.FileCategory category,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return replaceWith<dynamic>(Routes.fileCategoryView,
+        arguments: FileCategoryViewArguments(key: key, category: category),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
+  Future<dynamic> replaceWithVideoLibraryView({
+    _i12.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return replaceWith<dynamic>(Routes.videoLibraryView,
+        arguments: VideoLibraryViewArguments(key: key),
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
+
+  Future<dynamic> replaceWithMusicLibraryView({
+    _i12.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  }) async {
+    return replaceWith<dynamic>(Routes.musicLibraryView,
+        arguments: MusicLibraryViewArguments(key: key),
         id: routerId,
         preventDuplicates: preventDuplicates,
         parameters: parameters,

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:template_project/ui/common/utils/app_enums.dart';
+import 'package:fileshare/ui/common/utils/app_enums.dart';
 
 class AppUser extends Equatable {
   final String id;

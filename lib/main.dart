@@ -3,23 +3,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/app/app.bottomsheets.dart';
-import 'package:template_project/app/app.dialogs.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/firebase_options.dart';
-import 'package:template_project/ui/common/components/loading_overlay.dart';
-import 'package:template_project/ui/common/repo/user_repo.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/environment_service.dart';
-import 'package:template_project/ui/services/error_service.dart';
-import 'package:template_project/ui/services/firestore_service.dart';
-import 'package:template_project/ui/services/loading_service.dart';
-import 'package:template_project/ui/services/logger_service.dart';
-import 'package:template_project/ui/services/notification_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/theme_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'package:fileshare/app/app.bottomsheets.dart';
+import 'package:fileshare/app/app.dialogs.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/app/app.router.dart';
+import 'package:fileshare/firebase_options.dart';
+import 'package:fileshare/ui/common/components/loading_overlay.dart';
+import 'package:fileshare/ui/common/repo/user_repo.dart';
+import 'package:fileshare/ui/services/connectivity_service.dart';
+import 'package:fileshare/ui/services/environment_service.dart';
+import 'package:fileshare/ui/services/error_service.dart';
+import 'package:fileshare/ui/services/file_scanner_service.dart';
+import 'package:fileshare/ui/services/firestore_service.dart';
+import 'package:fileshare/ui/services/loading_service.dart';
+import 'package:fileshare/ui/services/local_db_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/notification_service.dart';
+import 'package:fileshare/ui/services/permission_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
+import 'package:fileshare/ui/services/user_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,17 +42,17 @@ Future<void> main() async {
     );
   }
 
-  // Register Stacked-generated services (from app.dart annotations)
   await setupLocator();
 
-  // Register services that need constructor injection.
-  // These can't go in app.dart annotations because Stacked codegen only supports no-arg constructors.
+  // Services that need constructor injection (Stacked codegen only supports no-arg constructors)
   locator.registerLazySingleton(
       () => UserRepository(locator<FirestoreService>()));
   locator.registerLazySingleton(() => UserService(
         locator<UserRepository>(),
         locator<SharedPreferencesService>(),
       ));
+  locator.registerLazySingleton(
+      () => FileScannerService(locator<PermissionService>()));
 
   final sharedPrefs = locator<SharedPreferencesService>();
   await sharedPrefs.init();
@@ -58,6 +61,13 @@ Future<void> main() async {
   themeService.initialize();
 
   await locator<UserService>().initialize();
+
+  // Initialize local database (Hive)
+  try {
+    await locator<LocalDbService>().initialize();
+  } catch (e) {
+    LoggerService.warning('Local DB init failed: $e', tag: 'Main');
+  }
 
   try {
     final notificationService = locator<NotificationService>();

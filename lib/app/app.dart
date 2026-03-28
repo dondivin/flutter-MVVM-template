@@ -1,28 +1,32 @@
 import 'package:stacked/stacked_annotations.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/ui/bottom_sheets/notice/notice_sheet.dart';
-import 'package:template_project/ui/dialogs/error/error_dialog.dart';
-import 'package:template_project/ui/dialogs/info_alert/info_alert_dialog.dart';
-import 'package:template_project/ui/services/app_settings_service.dart';
-import 'package:template_project/ui/services/authentication_service.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/firestore_service.dart';
-import 'package:template_project/ui/services/http_service.dart';
-import 'package:template_project/ui/services/loading_service.dart';
-import 'package:template_project/ui/services/media_upload_service.dart';
-import 'package:template_project/ui/services/notification_service.dart';
-import 'package:template_project/ui/services/permission_service.dart';
-import 'package:template_project/ui/services/session_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/theme_service.dart';
-import 'package:template_project/ui/views/home/home_view.dart';
-import 'package:template_project/ui/views/login/login_view.dart';
-import 'package:template_project/ui/views/profile/profile_view.dart';
-import 'package:template_project/ui/views/register/register_view.dart';
-import 'package:template_project/ui/views/settings/settings_view.dart';
-import 'package:template_project/ui/views/startup/startup_view.dart';
-import 'package:template_project/ui/views/browser/browser_view.dart';
-import 'package:template_project/ui/services/browser_service.dart';
+import 'package:fileshare/ui/bottom_sheets/notice/notice_sheet.dart';
+import 'package:fileshare/ui/dialogs/error/error_dialog.dart';
+import 'package:fileshare/ui/dialogs/info_alert/info_alert_dialog.dart';
+import 'package:fileshare/ui/services/app_settings_service.dart';
+import 'package:fileshare/ui/services/authentication_service.dart';
+import 'package:fileshare/ui/services/connectivity_service.dart';
+import 'package:fileshare/ui/services/firestore_service.dart';
+import 'package:fileshare/ui/services/http_service.dart';
+import 'package:fileshare/ui/services/loading_service.dart';
+import 'package:fileshare/ui/services/local_db_service.dart';
+import 'package:fileshare/ui/services/media_upload_service.dart';
+import 'package:fileshare/ui/services/notification_service.dart';
+import 'package:fileshare/ui/services/permission_service.dart';
+import 'package:fileshare/ui/services/session_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
+import 'package:fileshare/ui/views/home/home_view.dart';
+import 'package:fileshare/ui/views/login/login_view.dart';
+import 'package:fileshare/ui/views/profile/profile_view.dart';
+import 'package:fileshare/ui/views/register/register_view.dart';
+import 'package:fileshare/ui/views/settings/settings_view.dart';
+import 'package:fileshare/ui/views/startup/startup_view.dart';
+import 'package:fileshare/ui/views/browser/browser_view.dart';
+import 'package:fileshare/ui/views/files/file_category_view.dart';
+import 'package:fileshare/ui/views/video_library/video_library_view.dart';
+import 'package:fileshare/ui/views/music_library/music_library_view.dart';
+import 'package:fileshare/ui/services/browser_service.dart';
 // @stacked-import
 
 @StackedApp(
@@ -34,6 +38,9 @@ import 'package:template_project/ui/services/browser_service.dart';
     MaterialRoute(page: ProfileView),
     MaterialRoute(page: SettingsView),
     MaterialRoute(page: BrowserView),
+    MaterialRoute(page: FileCategoryView),
+    MaterialRoute(page: VideoLibraryView),
+    MaterialRoute(page: MusicLibraryView),
     // @stacked-route
   ],
   dependencies: [
@@ -58,6 +65,7 @@ import 'package:template_project/ui/services/browser_service.dart';
     LazySingleton(classType: PermissionService),
     LazySingleton(classType: LoadingService),
     LazySingleton(classType: BrowserService),
+    LazySingleton(classType: LocalDbService),
   ],
   bottomsheets: [
     StackedBottomsheet(classType: NoticeSheet),

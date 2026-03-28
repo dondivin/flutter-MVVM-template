@@ -1,5 +1,5 @@
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/app/app.locator.dart';
+import 'package:fileshare/app/app.locator.dart';
 
 class SnackbarHelper {
   static final _service = locator<SnackbarService>();

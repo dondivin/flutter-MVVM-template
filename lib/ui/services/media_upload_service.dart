@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:mime/mime.dart';
 import 'package:path/path.dart' as p;
-import 'package:template_project/ui/services/environment_service.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/environment_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 const _allowedMimeTypes = {
   'image/jpeg',

@@ -1,5 +1,5 @@
-name: template_project
-description: A Flutter template using Stacked architecture with Neumorphic design.
+name: fileshare
+description: A Flutter File Share using Stacked architecture with Neumorphic design.
 publish_to: "none"
 version: 0.1.0
 
@@ -53,6 +53,19 @@ dependencies:
 
   # WebView / In-App Browser
   flutter_inappwebview: ^6.1.5
+
+  # ── New: File System (Phase 1) ──
+  path_provider: ^2.1.0
+  open_file: ^3.5.0
+  video_thumbnail: ^0.5.0
+  intl: ^0.19.0
+
+  # ── New: Local Database (Phase 6) ──
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # ── New: Charts (storage visualization) ──
+  fl_chart: ^0.69.0
 
 dev_dependencies:
   build_runner: ^2.4.5

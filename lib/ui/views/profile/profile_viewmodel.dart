@@ -1,15 +1,15 @@
 import 'package:stacked/stacked.dart';
-import 'package:template_project/app/app.dialogs.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/model/user_model.dart';
-import 'package:template_project/ui/common/utils/snackbar_helper.dart';
-import 'package:template_project/ui/services/authentication_service.dart';
-import 'package:template_project/ui/services/session_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/theme_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'package:fileshare/app/app.dialogs.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/app/app.router.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/model/user_model.dart';
+import 'package:fileshare/ui/common/utils/snackbar_helper.dart';
+import 'package:fileshare/ui/services/authentication_service.dart';
+import 'package:fileshare/ui/services/session_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
+import 'package:fileshare/ui/services/user_service.dart';
 
 class ProfileViewModel extends AppBaseViewModel {
   final _userService = locator<UserService>();

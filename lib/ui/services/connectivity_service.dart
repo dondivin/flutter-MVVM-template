@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class ConnectivityService with ListenableServiceMixin {
   Timer? _checkTimer;

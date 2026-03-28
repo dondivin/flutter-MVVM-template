@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class HttpService {
   static const Duration defaultTimeout = Duration(seconds: 30);
