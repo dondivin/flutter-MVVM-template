@@ -1,8 +1,8 @@
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/model/movie_model.dart';
-import 'package:template_project/ui/common/model/tv_show_model.dart';
-import 'package:template_project/ui/services/tmdb_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/model/movie_model.dart';
+import 'package:fileshare/ui/common/model/tv_show_model.dart';
+import 'package:fileshare/ui/services/tmdb_service.dart';
 
 class MoviesViewModel extends AppBaseViewModel {
   final _tmdb = locator<TmdbService>();

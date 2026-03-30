@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.template_project"
+    namespace = "com.example.fileshare"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.template_project"
+        applicationId = "com.example.fileshare"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

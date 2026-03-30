@@ -1,16 +1,15 @@
-import 'package:stacked/stacked.dart';
-import 'package:template_project/app/app.bottomsheets.dart';
-import 'package:template_project/app/app.dialogs.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/utils/app_enums.dart';
-import 'package:template_project/ui/common/utils/snackbar_helper.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/environment_service.dart';
-import 'package:template_project/ui/services/notification_service.dart';
-import 'package:template_project/ui/services/permission_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/theme_service.dart';
+import 'package:fileshare/app/app.bottomsheets.dart';
+import 'package:fileshare/app/app.dialogs.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/utils/snackbar_helper.dart';
+import 'package:fileshare/ui/services/connectivity_service.dart';
+import 'package:fileshare/ui/services/environment_service.dart';
+import 'package:fileshare/ui/services/notification_service.dart';
+import 'package:fileshare/ui/services/permission_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/ui/common/utils/app_enums.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
 
 class SettingsViewModel extends AppBaseViewModel {
   final _themeService = locator<ThemeService>();
@@ -31,6 +30,7 @@ class SettingsViewModel extends AppBaseViewModel {
   // --- General Settings ---
   bool get isDarkMode => _themeService.isDarkMode;
   AppStyle get appStyle => _themeService.appStyle;
+  @override
   bool get isOnline => _connectivityService.isOnline;
   String get appVersion => '1.0.0';
   String get environmentName => EnvironmentService.current.name.toUpperCase();
@@ -85,7 +85,7 @@ class SettingsViewModel extends AppBaseViewModel {
     await _notificationService.show(
       id: 0,
       title: 'Test Notification',
-      body: 'This is a test notification from your template app.',
+      body: 'This is a test notification from your File Share app.',
     );
     SnackbarHelper.info('Test notification sent');
   }

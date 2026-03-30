@@ -1,1 +1,1 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"template-project","appId":"YOUR_ANDROID_APP_ID","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"template-project","configurations":{"android":"YOUR_ANDROID_APP_ID"}}}}}}
+{"flutter":{"platforms":{"android":{"default":{"projectId":"File Share-project","appId":"YOUR_ANDROID_APP_ID","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"File Share-project","configurations":{"android":"YOUR_ANDROID_APP_ID"}}}}}}

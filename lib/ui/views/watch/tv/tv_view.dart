@@ -1,12 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
-import 'package:template_project/ui/common/components/neumorphic_select.dart';
-import 'package:template_project/ui/common/components/skeleton_loader.dart';
-import 'package:template_project/ui/common/model/tv_channel_model.dart';
-import 'package:template_project/ui/views/watch/tv/tv_viewmodel.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/components/neumorphic_select.dart';
+import 'package:fileshare/ui/common/components/skeleton_loader.dart';
+import 'package:fileshare/ui/common/model/tv_channel_model.dart';
+import 'package:fileshare/ui/views/watch/tv/tv_viewmodel.dart';
 
 class TvView extends StackedView<TvViewModel> {
   const TvView({super.key});

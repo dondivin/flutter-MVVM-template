@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/ui/common/ui_helpers.dart';
+import 'package:fileshare/ui/common/ui_helpers.dart';
 
 import 'notice_sheet_model.dart';
 

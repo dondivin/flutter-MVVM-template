@@ -1,6 +1,6 @@
-# Flutter Template - Stacked + Neumorphic
+# Flutter File Share - Stacked + Neumorphic
 
-A production-ready Flutter project template built on **Stacked architecture** (MVVM) with **flutter_neumorphic_plus** theming. Clone it, configure Firebase, and start building - every essential service, component, and pattern is already wired.
+A production-ready Flutter project File Share built on **Stacked architecture** (MVVM) with **flutter_neumorphic_plus** theming. Clone it, configure Firebase, and start building - every essential service, component, and pattern is already wired.
 
 ## What You Get
 
@@ -141,7 +141,7 @@ All registered in app.dart annotations and generated into app.dialogs.dart / app
 
 ### Setup
 
-**1. Clone the template**
+**1. Clone the File Share**
 
 ```
 git clone <repo-url> my_app
@@ -151,7 +151,7 @@ cd my_app
 **2. Rename the package**
 
 - Update name in pubspec.yaml
-- Find and replace template_project across all .dart files
+- Find and replace fileshare across all .dart files
 - Update Android applicationId in android/app/build.gradle
 - Update iOS bundle identifier in ios/Runner.xcodeproj
 - Update app display name in AndroidManifest.xml and Info.plist
@@ -338,4 +338,4 @@ lib/
 
 ---
 
-This template is provided as-is for use in your projects. Customize freely.
+This File Share is provided as-is for use in your projects. Customize freely.

@@ -1,4 +1,4 @@
-import 'package:template_project/ui/common/model/football_match_model.dart';
+import 'package:fileshare/ui/common/model/football_match_model.dart';
 
 class MatchDetailModel {
   final FootballMatchModel match;

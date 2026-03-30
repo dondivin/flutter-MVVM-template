@@ -1,9 +1,9 @@
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/model/browser_tab_model.dart';
-import 'package:template_project/ui/services/browser_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/model/browser_tab_model.dart';
+import 'package:fileshare/ui/services/browser_service.dart';
 
 class BrowserViewModel extends AppBaseViewModel {
   final _browserService = locator<BrowserService>();
@@ -200,9 +200,9 @@ class BrowserViewModel extends AppBaseViewModel {
     WebResourceError error,
   ) {
     if (request.isForMainFrame == false) return;
-    final failedUrl = request.url?.toString();
+    final failedUrl = request.url.toString();
     if (_isInternalUrl(failedUrl)) return;
-    if (failedUrl != null) _failedUrls[tabId] = failedUrl;
+    _failedUrls[tabId] = failedUrl;
 
     _tabErrors[tabId] = _mapWebResourceError(error.type);
     _browserService.updateTab(tabId, (t) => t.copyWith(isLoading: false));
@@ -215,12 +215,12 @@ class BrowserViewModel extends AppBaseViewModel {
     WebResourceResponse response,
   ) {
     if (request.isForMainFrame == false) return;
-    final failedUrl = request.url?.toString();
+    final failedUrl = request.url.toString();
     if (_isInternalUrl(failedUrl)) return;
     final statusCode = response.statusCode ?? 0;
     if (statusCode < 400) return;
 
-    if (failedUrl != null) _failedUrls[tabId] = failedUrl;
+    _failedUrls[tabId] = failedUrl;
 
     _tabErrors[tabId] = _mapHttpError(statusCode);
     _browserService.updateTab(tabId, (t) => t.copyWith(isLoading: false));

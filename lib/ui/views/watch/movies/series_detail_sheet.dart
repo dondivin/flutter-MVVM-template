@@ -1,9 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
-import 'package:template_project/ui/views/watch/movies/movies_viewmodel.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/views/watch/movies/movies_viewmodel.dart';
 
 class SeriesDetailSheet extends StatefulWidget {
   final MoviesViewModel viewModel;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:template_project/ui/common/app_colors.dart';
-import 'package:template_project/ui/common/components/app_gradient.dart';
-import 'package:template_project/ui/common/ui_helpers.dart';
+import 'package:fileshare/ui/common/app_colors.dart';
+import 'package:fileshare/ui/common/components/app_gradient.dart';
+import 'package:fileshare/ui/common/ui_helpers.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
 

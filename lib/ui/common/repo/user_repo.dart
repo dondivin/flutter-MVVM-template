@@ -1,5 +1,5 @@
-import 'package:template_project/ui/common/model/user_model.dart';
-import 'package:template_project/ui/services/firestore_service.dart';
+import 'package:fileshare/ui/common/model/user_model.dart';
+import 'package:fileshare/ui/services/firestore_service.dart';
 
 class UserRepository {
   final FirestoreService _firestoreService;

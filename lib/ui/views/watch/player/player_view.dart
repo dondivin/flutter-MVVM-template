@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:template_project/ui/common/components/stream_player.dart';
+import 'package:fileshare/ui/common/components/stream_player.dart';
 
 class PlayerView extends StatefulWidget {
   final String url;

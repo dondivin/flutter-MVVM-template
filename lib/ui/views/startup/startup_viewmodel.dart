@@ -1,71 +1,47 @@
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/ui/services/authentication_service.dart';
-import 'package:template_project/ui/services/app_settings_service.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/logger_service.dart';
-import 'package:template_project/ui/services/session_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/app/app.router.dart';
+import 'package:fileshare/ui/services/app_settings_service.dart';
+import 'package:fileshare/ui/services/connectivity_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/share_intent_service.dart';
 
 class StartupViewModel extends BaseViewModel {
   final _navigationService = locator<NavigationService>();
-  final _authService = locator<AuthenticationService>();
-  final _userService = locator<UserService>();
-  final _sessionService = locator<SessionService>();
-  final _sharedPrefs = locator<SharedPreferencesService>();
   final _connectivityService = locator<ConnectivityService>();
   final _appSettingsService = locator<AppSettingsService>();
+  final _shareIntentService = locator<ShareIntentService>();
 
   Future<void> runStartupLogic() async {
     LoggerService.info('Starting app initialization...', tag: 'Startup');
 
     try {
-      // 1. Check connectivity
       final isOnline = await _connectivityService.checkConnectivity();
       LoggerService.info('Online: $isOnline', tag: 'Startup');
 
-      // 2. Load app settings (graceful — fails silently if Firebase isn't configured)
       if (isOnline) {
         try {
           await _appSettingsService.loadSettings();
-          LoggerService.info('App settings loaded', tag: 'Startup');
         } catch (e) {
           LoggerService.warning('Could not load app settings: $e', tag: 'Startup');
         }
       }
 
-      // 3. Check if user has an existing session
-      final hasSession = _sessionService.isSessionValid();
-      final isLoggedIn = _authService.isLoggedIn;
-      final savedUserId = _sharedPrefs.userId;
+      try {
+        await _shareIntentService.init();
+      } catch (e) {
+        LoggerService.warning('Share intent init failed: $e', tag: 'Startup');
+      }
 
-      LoggerService.info(
-        'Session valid: $hasSession, Logged in: $isLoggedIn, User ID: $savedUserId',
-        tag: 'Startup',
-      );
+      await _navigationService.replaceWithHomeView();
 
-      // 4. Route based on auth state
-      if (isLoggedIn && savedUserId != null) {
-        try {
-          await _userService.loadUser();
-        } catch (e) {
-          LoggerService.warning('Could not load user: $e', tag: 'Startup');
-        }
-        _sessionService.restoreSession(
-          _sharedPrefs.sessionLoginTime ?? DateTime.now(),
-        );
-        LoggerService.info('Restoring session, navigating to home', tag: 'Startup');
-        await _navigationService.replaceWithHomeView();
-      } else {
-        LoggerService.info('No session found, navigating to login', tag: 'Startup');
-        await _navigationService.replaceWithLoginView();
+      if (_shareIntentService.hasPendingFiles) {
+        LoggerService.info('Shared files detected', tag: 'Startup');
       }
     } catch (e) {
-      LoggerService.error('Startup error, falling back to login', tag: 'Startup', error: e);
-      await _navigationService.replaceWithLoginView();
+      LoggerService.error('Startup error', tag: 'Startup', error: e);
+      await _navigationService.replaceWithHomeView();
     }
   }
 }

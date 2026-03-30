@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/utils/app_enums.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/utils/app_enums.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
 
 class ThemeService extends ChangeNotifier {
   final _sharedPrefs = locator<SharedPreferencesService>();

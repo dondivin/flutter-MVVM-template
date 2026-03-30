@@ -1,14 +1,13 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
-import 'package:template_project/ui/common/components/tween_animation_wrapper.dart';
-import 'package:template_project/ui/common/model/browser_tab_model.dart';
-import 'package:template_project/ui/services/browser_service.dart';
-import 'package:template_project/ui/views/browser/browser_viewmodel.dart';
+import 'package:fileshare/ui/common/components/tween_animation_wrapper.dart';
+import 'package:fileshare/ui/common/model/browser_tab_model.dart';
+import 'package:fileshare/ui/services/browser_service.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/views/browser/browser_viewmodel.dart';
 
 class BrowserView extends StackedView<BrowserViewModel> {
   final String? initialUrl;
@@ -201,7 +200,15 @@ class _TopBarState extends State<_TopBar> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       child: Row(
         children: [
-          // Home button
+          GestureDetector(
+            onTap: () => Navigator.of(context).maybePop(),
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 20,
+              color: widget.theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(width: 6),
           GestureDetector(
             onTap: widget.viewModel.goHome,
             child: Icon(
@@ -538,7 +545,6 @@ class _TabDrawer extends StatelessWidget {
   final ThemeData theme;
 
   const _TabDrawer({
-    super.key,
     required this.viewModel,
     required this.theme,
   });
@@ -651,7 +657,7 @@ class _TabCard extends StatelessWidget {
                   horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
                 color: isActive
-                    ? theme.colorScheme.primary.withOpacity(0.1)
+                    ? theme.colorScheme.primary.withValues(alpha: 0.1)
                     : Colors.grey.shade100,
                 borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(11)),
@@ -724,7 +730,7 @@ class _TabPreview extends StatelessWidget {
           Icon(
             Icons.language,
             size: 28,
-            color: theme.hintColor.withOpacity(0.3),
+            color: theme.hintColor.withValues(alpha: 0.3),
           ),
           const SizedBox(height: 6),
           Padding(
@@ -988,7 +994,7 @@ class _MenuAction extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withOpacity(0.1),
+              color: theme.colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: theme.colorScheme.primary),
@@ -1358,7 +1364,7 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
                   hintText: 'Name',
                   hintStyle: TextStyle(color: theme.hintColor),
                   filled: true,
-                  fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+                  fillColor: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
@@ -1375,7 +1381,7 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
                   hintText: 'URL (e.g. google.com)',
                   hintStyle: TextStyle(color: theme.hintColor),
                   filled: true,
-                  fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+                  fillColor: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
@@ -1535,7 +1541,7 @@ class _HomePageWidgetState extends State<_HomePageWidget> {
                     children: [
                       Icon(Icons.bookmark_border_rounded,
                           size: 36,
-                          color: theme.hintColor.withOpacity(0.3)),
+                          color: theme.hintColor.withValues(alpha: 0.3)),
                       const SizedBox(height: 8),
                       Text(
                         'No shortcuts yet. Tap + to add one.',

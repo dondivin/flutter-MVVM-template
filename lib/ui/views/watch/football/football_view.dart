@@ -1,13 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/components/neumorphic_select.dart';
-import 'package:template_project/ui/common/components/skeleton_loader.dart';
-import 'package:template_project/ui/common/model/football_match_model.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
-import 'package:template_project/ui/views/watch/football/football_viewmodel.dart';
-import 'package:template_project/ui/views/watch/football/match_detail_sheet.dart';
+import 'package:fileshare/ui/common/components/neumorphic_select.dart';
+import 'package:fileshare/ui/common/components/skeleton_loader.dart';
+import 'package:fileshare/ui/common/model/football_match_model.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/views/watch/football/football_viewmodel.dart';
+import 'package:fileshare/ui/views/watch/football/match_detail_sheet.dart';
 
 class FootballView extends StackedView<FootballViewModel> {
   const FootballView({super.key});

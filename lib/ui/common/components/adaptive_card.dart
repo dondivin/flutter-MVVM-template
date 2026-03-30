@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/utils/app_enums.dart';
-import 'package:template_project/ui/services/theme_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/utils/app_enums.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
 
 /// A card that renders as a [Neumorphic] widget when the active style
 /// is [AppStyle.neumorphic], or as a Material 3 [Card] otherwise.

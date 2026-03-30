@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/services/connectivity_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class HttpService {
   static const Duration defaultTimeout = Duration(seconds: 30);
@@ -86,10 +86,10 @@ class HttpService {
     final effectiveTimeout = requestTimeout ?? timeout;
     try {
       return await request().timeout(effectiveTimeout);
-    } on SocketException catch (e) {
+    } on SocketException {
       LoggerService.warning('HTTP $method network error: $url', tag: 'HTTP');
       _reportOffline();
-      throw e;
+      rethrow;
     } on TimeoutException {
       LoggerService.warning('HTTP $method timeout: $url', tag: 'HTTP');
       _reportOffline();

@@ -85,7 +85,7 @@ class _CollapsibleCardState extends State<CollapsibleCard>
                       backgroundImage: NetworkImage(widget.avatarUrl!),
                       onBackgroundImageError: (_, __) {},
                       backgroundColor:
-                          theme.colorScheme.surfaceVariant,
+                          theme.colorScheme.surfaceContainerHighest,
                       child: widget.avatarUrl == null
                           ? Icon(
                               Icons.person,
@@ -139,7 +139,7 @@ class _CollapsibleCardState extends State<CollapsibleCard>
               children: [
                 Divider(
                   height: 1,
-                  color: theme.dividerColor.withOpacity(0.3),
+                  color: theme.dividerColor.withValues(alpha: 0.3),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(16),

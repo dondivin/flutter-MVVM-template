@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/utils/app_enums.dart';
-import 'package:template_project/ui/services/theme_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/utils/app_enums.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
 
 /// A button that renders as a [NeumorphicButton] when the active style
 /// is [AppStyle.neumorphic], or as a Material 3 [FilledButton] otherwise.
@@ -56,7 +55,7 @@ class AdaptiveButton extends StatelessWidget {
             boxShape: NeumorphicBoxShape.roundRect(
               BorderRadius.circular(borderRadius),
             ),
-            color: isDisabled ? bgColor.withOpacity(0.5) : bgColor,
+            color: isDisabled ? bgColor.withValues(alpha: 0.5) : bgColor,
           ),
           padding: EdgeInsets.zero,
           child: Center(child: content),
@@ -70,7 +69,7 @@ class AdaptiveButton extends StatelessWidget {
       child: FilledButton(
         onPressed: effectiveOnPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: isDisabled ? bgColor.withOpacity(0.5) : bgColor,
+          backgroundColor: isDisabled ? bgColor.withValues(alpha: 0.5) : bgColor,
           foregroundColor: fgColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),

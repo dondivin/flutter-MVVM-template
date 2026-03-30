@@ -1,9 +1,9 @@
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/model/football_match_model.dart';
-import 'package:template_project/ui/common/model/match_detail_model.dart';
-import 'package:template_project/ui/services/environment_service.dart';
-import 'package:template_project/ui/services/http_service.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/model/football_match_model.dart';
+import 'package:fileshare/ui/common/model/match_detail_model.dart';
+import 'package:fileshare/ui/services/environment_service.dart';
+import 'package:fileshare/ui/services/http_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class FootballApiService {
   HttpService get _http => locator<HttpService>();

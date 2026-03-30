@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/model/tv_channel_model.dart';
-import 'package:template_project/ui/services/tv_channels_service.dart';
-import 'package:template_project/ui/views/watch/player/player_view.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/model/tv_channel_model.dart';
+import 'package:fileshare/ui/services/tv_channels_service.dart';
+import 'package:fileshare/ui/views/watch/player/player_view.dart';
 
 class TvViewModel extends AppBaseViewModel {
   final _tvService = locator<TvChannelsService>();

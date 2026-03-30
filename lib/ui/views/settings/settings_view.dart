@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/components/adaptive_button.dart';
-import 'package:template_project/ui/common/components/neumorphic_select.dart';
-import 'package:template_project/ui/common/components/neumorphic_tab_bar.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
-import 'package:template_project/ui/common/utils/app_enums.dart';
-import 'package:template_project/ui/views/settings/settings_viewmodel.dart';
+import 'package:fileshare/ui/common/components/adaptive_button.dart';
+import 'package:fileshare/ui/common/components/neumorphic_select.dart';
+import 'package:fileshare/ui/common/components/neumorphic_tab_bar.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/utils/app_enums.dart';
+import 'package:fileshare/ui/views/settings/settings_viewmodel.dart';
 
 class SettingsView extends StackedView<SettingsViewModel> {
   const SettingsView({super.key});
@@ -69,7 +68,7 @@ class _GeneralTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       children: [
-        _SectionHeader(title: 'Appearance'),
+        const _SectionHeader(title: 'Appearance'),
         const SizedBox(height: 8),
         _SettingsTile(
           icon: viewModel.isDarkMode ? Icons.dark_mode : Icons.light_mode,
@@ -77,7 +76,7 @@ class _GeneralTab extends StatelessWidget {
           trailing: Switch(
             value: viewModel.isDarkMode,
             onChanged: (_) => viewModel.toggleTheme(),
-            activeColor: theme.primaryColor,
+            activeThumbColor: theme.primaryColor,
           ),
         ),
         const SizedBox(height: 12),
@@ -89,7 +88,7 @@ class _GeneralTab extends StatelessWidget {
         ),
 
         const SizedBox(height: 24),
-        _SectionHeader(title: 'Notifications'),
+        const _SectionHeader(title: 'Notifications'),
         const SizedBox(height: 8),
         _SettingsTile(
           icon: Icons.notifications_active_outlined,
@@ -101,7 +100,7 @@ class _GeneralTab extends StatelessWidget {
         ),
 
         const SizedBox(height: 24),
-        _SectionHeader(title: 'Network'),
+        const _SectionHeader(title: 'Network'),
         const SizedBox(height: 8),
         _SettingsTile(
           icon: viewModel.isOnline
@@ -133,7 +132,7 @@ class _GeneralTab extends StatelessWidget {
         ),
 
         const SizedBox(height: 24),
-        _SectionHeader(title: 'Data'),
+        const _SectionHeader(title: 'Data'),
         const SizedBox(height: 8),
         _SettingsTile(
           icon: Icons.delete_outline_rounded,
@@ -145,7 +144,7 @@ class _GeneralTab extends StatelessWidget {
         ),
 
         const SizedBox(height: 24),
-        _SectionHeader(title: 'About'),
+        const _SectionHeader(title: 'About'),
         const SizedBox(height: 8),
         _SettingsTile(
           icon: Icons.code_rounded,
@@ -154,7 +153,7 @@ class _GeneralTab extends StatelessWidget {
             padding:
                 const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: theme.primaryColor.withOpacity(0.1),
+              color: theme.primaryColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -274,7 +273,7 @@ class _StyleOption extends StatelessWidget {
             width: isSelected ? 2 : 1,
           ),
           color: isSelected
-              ? primary.withOpacity(0.08)
+              ? primary.withValues(alpha: 0.08)
               : theme.colorScheme.surface,
         ),
         child: Row(
@@ -329,7 +328,7 @@ class _ComponentsTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       children: [
-        _SectionHeader(title: 'Dropdown / Select'),
+        const _SectionHeader(title: 'Dropdown / Select'),
         const SizedBox(height: 10),
         NeumorphicSelect(
           label: 'Language (single select)',
@@ -351,7 +350,7 @@ class _ComponentsTab extends StatelessWidget {
         ),
 
         const SizedBox(height: 28),
-        _SectionHeader(title: 'Dialogs'),
+        const _SectionHeader(title: 'Dialogs'),
         const SizedBox(height: 10),
         AdaptiveButton(
           text: 'Show Info Dialog',
@@ -378,7 +377,7 @@ class _ComponentsTab extends StatelessWidget {
         ),
 
         const SizedBox(height: 28),
-        _SectionHeader(title: 'Bottom Sheets'),
+        const _SectionHeader(title: 'Bottom Sheets'),
         const SizedBox(height: 10),
         AdaptiveButton(
           text: 'Show Notice Sheet',

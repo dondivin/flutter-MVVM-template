@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/components/custom_button.dart';
-import 'package:template_project/ui/common/components/custom_input_field.dart';
-import 'package:template_project/ui/common/components/logo_component.dart';
-import 'package:template_project/ui/views/register/register_viewmodel.dart';
+import 'package:fileshare/ui/common/components/custom_button.dart';
+import 'package:fileshare/ui/common/components/custom_input_field.dart';
+import 'package:fileshare/ui/common/components/logo_component.dart';
+import 'package:fileshare/ui/views/register/register_viewmodel.dart';
 
 class RegisterView extends StackedView<RegisterViewModel> {
   const RegisterView({super.key});

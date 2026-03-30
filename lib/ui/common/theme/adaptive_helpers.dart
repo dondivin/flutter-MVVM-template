@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/services/theme_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
 
 bool get isNeumorphicStyle => locator<ThemeService>().isNeumorphic;
 

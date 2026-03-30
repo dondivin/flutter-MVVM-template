@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
 
 class NeumorphicSelect extends StatefulWidget {
   final List<String> items;
@@ -139,9 +138,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
         if (isNeumorphicStyle) {
           final neuTheme = NeumorphicTheme.currentTheme(context);
           baseColor = neuTheme.baseColor;
-          textColor = neuTheme.defaultTextColor ??
-              mTheme.textTheme.bodyLarge?.color ??
-              Colors.black;
+          textColor = neuTheme.defaultTextColor;
           accentColor = NeumorphicTheme.accentColor(context);
         } else {
           baseColor = mTheme.colorScheme.surface;
@@ -167,8 +164,8 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
                     style: TextStyle(color: textColor),
                     decoration: InputDecoration(
                       hintText: 'Search...',
-                      hintStyle: TextStyle(color: textColor.withOpacity(0.5)),
-                      prefixIcon: Icon(Icons.search, color: textColor.withOpacity(0.5)),
+                      hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
+                      prefixIcon: Icon(Icons.search, color: textColor.withValues(alpha: 0.5)),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: BorderSide.none,
@@ -200,7 +197,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                             decoration: BoxDecoration(
-                              color: isSelected ? accentColor.withOpacity(0.1) : Colors.transparent,
+                              color: isSelected ? accentColor.withValues(alpha: 0.1) : Colors.transparent,
                             ),
                             child: Row(
                               children: [
@@ -210,7 +207,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
                                     child: Icon(
                                       isSelected ? Icons.check_box : Icons.check_box_outline_blank,
                                       size: 20,
-                                      color: isSelected ? accentColor : textColor.withOpacity(0.5),
+                                      color: isSelected ? accentColor : textColor.withValues(alpha: 0.5),
                                     ),
                                   ),
                                 Expanded(
@@ -285,9 +282,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
     final mTheme = Theme.of(context);
     final Color textColor;
     if (isNeumorphicStyle) {
-      textColor = NeumorphicTheme.currentTheme(context).defaultTextColor ??
-          mTheme.textTheme.bodyLarge?.color ??
-          Colors.black;
+      textColor = NeumorphicTheme.currentTheme(context).defaultTextColor;
     } else {
       textColor = mTheme.colorScheme.onSurface;
     }
@@ -298,7 +293,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
           child: Text(
             _displayText,
             style: TextStyle(
-              color: _hasSelection ? textColor : textColor.withOpacity(0.5),
+              color: _hasSelection ? textColor : textColor.withValues(alpha: 0.5),
               fontSize: 15,
             ),
             overflow: TextOverflow.ellipsis,
@@ -307,7 +302,7 @@ class _NeumorphicSelectState extends State<NeumorphicSelect> {
         AnimatedRotation(
           turns: _isOpen ? 0.5 : 0,
           duration: const Duration(milliseconds: 200),
-          child: Icon(Icons.keyboard_arrow_down, color: textColor.withOpacity(0.6)),
+          child: Icon(Icons.keyboard_arrow_down, color: textColor.withValues(alpha: 0.6)),
         ),
       ],
     );

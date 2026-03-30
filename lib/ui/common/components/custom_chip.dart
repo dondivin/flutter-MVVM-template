@@ -43,7 +43,7 @@ class CustomChip extends StatelessWidget {
           ),
           backgroundColor: bgColor,
           deleteIcon: onDeleted != null
-              ? Icon(Icons.close, size: 16, color: fgColor.withOpacity(0.7))
+              ? Icon(Icons.close, size: 16, color: fgColor.withValues(alpha: 0.7))
               : null,
           onDeleted: onDeleted,
           shape: RoundedRectangleBorder(

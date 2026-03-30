@@ -1,4 +1,4 @@
-import 'package:template_project/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
 
 class WatchViewModel extends AppBaseViewModel {
   int _currentTabIndex = 0;

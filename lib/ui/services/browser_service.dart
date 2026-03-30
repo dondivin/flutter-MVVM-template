@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/model/browser_tab_model.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/common/model/browser_tab_model.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 class BrowserService with ListenableServiceMixin {
   static const String homePageUrl = 'about:home';
@@ -225,23 +225,29 @@ class BrowserService with ListenableServiceMixin {
 
   // ── Find on Page ──
 
+  // ignore: deprecated_member_use
   Future<void> findOnPage(String query) async {
     if (query.isEmpty) {
+      // ignore: deprecated_member_use
       await activeTab?.controller?.clearMatches();
     } else {
+      // ignore: deprecated_member_use
       await activeTab?.controller?.findAllAsync(find: query);
     }
   }
 
   Future<void> findNext() async {
+    // ignore: deprecated_member_use
     await activeTab?.controller?.findNext(forward: true);
   }
 
   Future<void> findPrevious() async {
+    // ignore: deprecated_member_use
     await activeTab?.controller?.findNext(forward: false);
   }
 
   Future<void> closeFindOnPage() async {
+    // ignore: deprecated_member_use
     await activeTab?.controller?.clearMatches();
   }
 }

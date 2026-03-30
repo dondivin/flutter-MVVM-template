@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
 
 class NeumorphicTabBar extends StatefulWidget {
   final List<String> tabs;
@@ -44,7 +43,7 @@ class _NeumorphicTabBarState extends State<NeumorphicTabBar> {
     final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.4),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(14),
       ),
       padding: const EdgeInsets.all(4),
@@ -62,7 +61,7 @@ class _NeumorphicTabBarState extends State<NeumorphicTabBar> {
                   color: isSelected ? theme.colorScheme.surface : Colors.transparent,
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: isSelected
-                      ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4, offset: const Offset(0, 2))]
+                      ? [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 4, offset: const Offset(0, 2))]
                       : null,
                 ),
                 child: Center(
@@ -90,9 +89,7 @@ class _NeumorphicTabBarState extends State<NeumorphicTabBar> {
 
   Widget _buildNeumorphicTabs(BuildContext context) {
     final theme = NeumorphicTheme.currentTheme(context);
-    final textColor = theme.defaultTextColor ??
-        Theme.of(context).textTheme.bodyLarge?.color ??
-        Colors.black;
+    final textColor = theme.defaultTextColor;
     final accentColor = NeumorphicTheme.accentColor(context);
 
     return Neumorphic(
@@ -127,7 +124,7 @@ class _NeumorphicTabBarState extends State<NeumorphicTabBar> {
                     child: AnimatedDefaultTextStyle(
                       duration: const Duration(milliseconds: 250),
                       style: TextStyle(
-                        color: isSelected ? accentColor : textColor.withOpacity(0.6),
+                        color: isSelected ? accentColor : textColor.withValues(alpha: 0.6),
                         fontWeight:
                             isSelected ? FontWeight.w700 : FontWeight.w500,
                         fontSize: 14,

@@ -11,7 +11,7 @@ class AppGradients {
         end: Alignment.bottomRight,
         colors: [
           primaryColor,
-          primaryColor.withOpacity(0.7),
+          primaryColor.withValues(alpha: 0.7),
         ],
       ),
     );

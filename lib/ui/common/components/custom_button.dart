@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -51,7 +50,7 @@ class CustomButton extends StatelessWidget {
             boxShape: NeumorphicBoxShape.roundRect(
               BorderRadius.circular(borderRadius),
             ),
-            color: isDisabled ? bgColor.withOpacity(0.5) : bgColor,
+            color: isDisabled ? bgColor.withValues(alpha: 0.5) : bgColor,
           ),
           padding: EdgeInsets.zero,
           child: Center(child: content),
@@ -65,7 +64,7 @@ class CustomButton extends StatelessWidget {
       child: FilledButton(
         onPressed: effectiveOnPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: isDisabled ? bgColor.withOpacity(0.5) : bgColor,
+          backgroundColor: isDisabled ? bgColor.withValues(alpha: 0.5) : bgColor,
           foregroundColor: fgColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),

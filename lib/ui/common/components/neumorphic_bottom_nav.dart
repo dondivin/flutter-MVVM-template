@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
 
 class NeumorphicNavItem {
   final IconData icon;
@@ -48,9 +47,7 @@ class NeumorphicBottomNavBar extends StatelessWidget {
   Widget _buildNeumorphicNav(BuildContext context) {
     final theme = NeumorphicTheme.currentTheme(context);
     final accentColor = NeumorphicTheme.accentColor(context);
-    final textColor = theme.defaultTextColor ??
-        Theme.of(context).textTheme.bodyLarge?.color ??
-        Colors.black;
+    final textColor = theme.defaultTextColor;
 
     return Neumorphic(
       style: NeumorphicStyle(
@@ -88,7 +85,7 @@ class NeumorphicBottomNavBar extends StatelessWidget {
                             intensity: isSelected ? 0.6 : 0,
                             boxShape: const NeumorphicBoxShape.circle(),
                             color: isSelected
-                                ? accentColor.withOpacity(0.1)
+                                ? accentColor.withValues(alpha: 0.1)
                                 : Colors.transparent,
                           ),
                           padding: const EdgeInsets.all(10),
@@ -97,7 +94,7 @@ class NeumorphicBottomNavBar extends StatelessWidget {
                             size: 24,
                             color: isSelected
                                 ? accentColor
-                                : textColor.withOpacity(0.5),
+                                : textColor.withValues(alpha: 0.5),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -109,7 +106,7 @@ class NeumorphicBottomNavBar extends StatelessWidget {
                                 isSelected ? FontWeight.w700 : FontWeight.w500,
                             color: isSelected
                                 ? accentColor
-                                : textColor.withOpacity(0.5),
+                                : textColor.withValues(alpha: 0.5),
                           ),
                           child: Text(item.label),
                         ),

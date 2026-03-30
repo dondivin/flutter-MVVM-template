@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/ui/services/logger_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/app/app.router.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/ui/services/user_service.dart';
 
 class SessionService with ListenableServiceMixin, WidgetsBindingObserver {
   static const int sessionDurationMinutes = 60;
@@ -86,11 +86,11 @@ class SessionService with ListenableServiceMixin, WidgetsBindingObserver {
     await endSession();
 
     _snackbarService.showCustomSnackBar(
-      message: 'Session expired. Please log in again.',
+      message: 'Session expired.',
       variant: 'info',
       duration: const Duration(seconds: 4),
     );
-    _navigationService.clearStackAndShow(Routes.loginView);
+    _navigationService.clearStackAndShow(Routes.homeView);
   }
 
   Future<void> endSession() async {

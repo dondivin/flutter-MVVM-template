@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:template_project/ui/common/ui_helpers.dart';
+import 'package:fileshare/ui/common/ui_helpers.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
 
@@ -55,7 +55,7 @@ class ErrorDialog extends StackedView<ErrorDialogModel> {
                 request.description!,
                 style: TextStyle(
                   fontSize: 14,
-                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                 ),
               ),
               verticalSpaceSmall,

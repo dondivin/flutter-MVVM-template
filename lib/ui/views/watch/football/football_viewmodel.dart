@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/model/football_match_model.dart';
-import 'package:template_project/ui/common/model/match_detail_model.dart';
-import 'package:template_project/ui/services/football_api_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/model/football_match_model.dart';
+import 'package:fileshare/ui/common/model/match_detail_model.dart';
+import 'package:fileshare/ui/services/football_api_service.dart';
 
 class FootballViewModel extends AppBaseViewModel {
   final _api = locator<FootballApiService>();

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 
 /// Central place for all theme definitions.
@@ -11,8 +10,8 @@ class AppTheme {
   // ─── Neumorphic themes ────────────────────────────────────────────────────
 
   /// Light neumorphic theme — classic soft-UI with warm gray base.
-  static NeumorphicThemeData get neumorphicLight => NeumorphicThemeData(
-        baseColor: const Color(0xFFEEEEEE),
+  static NeumorphicThemeData get neumorphicLight => const NeumorphicThemeData(
+        baseColor: Color(0xFFEEEEEE),
         accentColor: _primary,
         depth: 4,
         intensity: 0.65,
@@ -23,16 +22,16 @@ class AppTheme {
   /// (not too dark) so both the light and dark shadow still have room
   /// to show contrast. Intensity is higher to compensate for lower
   /// ambient contrast in dark environments.
-  static NeumorphicThemeData get neumorphicDark => NeumorphicThemeData(
-        baseColor: const Color(0xFF3A3A3A),
+  static NeumorphicThemeData get neumorphicDark => const NeumorphicThemeData(
+        baseColor: Color(0xFF3A3A3A),
         accentColor: _primary,
         depth: 6,
         intensity: 0.75,
         lightSource: LightSource.topLeft,
-        shadowLightColorEmboss: const Color(0xFF525252),
-        shadowDarkColorEmboss: const Color(0xFF1E1E1E),
-        shadowLightColor: const Color(0xFF4A4A4A),
-        shadowDarkColor: const Color(0xFF1A1A1A),
+        shadowLightColorEmboss: Color(0xFF525252),
+        shadowDarkColorEmboss: Color(0xFF1E1E1E),
+        shadowLightColor: Color(0xFF4A4A4A),
+        shadowDarkColor: Color(0xFF1A1A1A),
       );
 
   // ─── Material (popular/default) themes ───────────────────────────────────

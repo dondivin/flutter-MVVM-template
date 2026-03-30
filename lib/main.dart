@@ -1,30 +1,35 @@
 import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/app/app.bottomsheets.dart';
-import 'package:template_project/app/app.dialogs.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/firebase_options.dart';
-import 'package:template_project/ui/common/components/loading_overlay.dart';
-import 'package:template_project/ui/common/repo/user_repo.dart';
-import 'package:template_project/ui/common/theme/app_theme.dart';
-import 'package:template_project/ui/common/utils/app_enums.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/environment_service.dart';
-import 'package:template_project/ui/services/error_service.dart';
-import 'package:template_project/ui/services/firestore_service.dart';
-import 'package:template_project/ui/services/loading_service.dart';
-import 'package:template_project/ui/services/logger_service.dart';
-import 'package:template_project/ui/services/notification_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/theme_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'package:fileshare/app/app.bottomsheets.dart';
+import 'package:fileshare/app/app.dialogs.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/app/app.router.dart';
+import 'package:fileshare/firebase_options.dart';
+import 'package:fileshare/ui/common/components/loading_overlay.dart';
+import 'package:fileshare/ui/common/repo/user_repo.dart';
+import 'package:fileshare/ui/services/connectivity_service.dart';
+import 'package:fileshare/ui/services/environment_service.dart';
+import 'package:fileshare/ui/services/error_service.dart';
+import 'package:fileshare/ui/services/audio_player_service.dart';
+import 'package:fileshare/ui/services/file_scanner_service.dart';
+import 'package:fileshare/ui/services/firestore_service.dart';
+import 'package:fileshare/ui/services/p2p_connection_service.dart';
+import 'package:fileshare/ui/services/transfer_service.dart';
+import 'package:fileshare/ui/services/video_player_service.dart';
+import 'package:fileshare/ui/services/loading_service.dart';
+import 'package:fileshare/ui/services/local_db_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/notification_service.dart';
+import 'package:fileshare/ui/services/permission_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/ui/common/theme/app_theme.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
+import 'package:fileshare/ui/services/user_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,12 +52,19 @@ Future<void> main() async {
 
   await setupLocator();
 
+  // Services that need constructor injection (Stacked codegen only supports no-arg constructors)
   locator.registerLazySingleton(
       () => UserRepository(locator<FirestoreService>()));
   locator.registerLazySingleton(() => UserService(
         locator<UserRepository>(),
         locator<SharedPreferencesService>(),
       ));
+  locator.registerLazySingleton(
+      () => FileScannerService(locator<PermissionService>()));
+  locator.registerLazySingleton(() => P2PConnectionService());
+  locator.registerLazySingleton(() => TransferService());
+  locator.registerLazySingleton(() => VideoPlayerService());
+  locator.registerLazySingleton(() => AudioPlayerService());
 
   final sharedPrefs = locator<SharedPreferencesService>();
   await sharedPrefs.init();
@@ -61,6 +73,13 @@ Future<void> main() async {
   themeService.initialize();
 
   await locator<UserService>().initialize();
+
+  // Initialize local database (Hive)
+  try {
+    await locator<LocalDbService>().initialize();
+  } catch (e) {
+    LoggerService.warning('Local DB init failed: $e', tag: 'Main');
+  }
 
   try {
     final notificationService = locator<NotificationService>();
@@ -260,7 +279,7 @@ class _GlobalConnectivityBannerState extends State<_GlobalConnectivityBanner> {
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.red.shade900.withOpacity(0.3),
+                      color: Colors.red.shade900.withValues(alpha: 0.3),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -271,7 +290,7 @@ class _GlobalConnectivityBannerState extends State<_GlobalConnectivityBanner> {
                     Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.15),
+                        color: Colors.white.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.wifi_off_rounded,
@@ -310,7 +329,7 @@ class _GlobalConnectivityBannerState extends State<_GlobalConnectivityBanner> {
                         child: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.15),
+                            color: Colors.white.withValues(alpha: 0.15),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(Icons.close_rounded,

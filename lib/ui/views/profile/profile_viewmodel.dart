@@ -1,69 +1,70 @@
-import 'package:stacked/stacked.dart';
-import 'package:template_project/app/app.dialogs.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/app/app.router.dart';
-import 'package:template_project/ui/common/base_viewmodel.dart';
-import 'package:template_project/ui/common/model/user_model.dart';
-import 'package:template_project/ui/common/utils/snackbar_helper.dart';
-import 'package:template_project/ui/services/authentication_service.dart';
-import 'package:template_project/ui/services/session_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
-import 'package:template_project/ui/services/theme_service.dart';
-import 'package:template_project/ui/services/user_service.dart';
+import 'dart:io';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/base_viewmodel.dart';
+import 'package:fileshare/ui/common/model/transfer_task_model.dart';
+import 'package:fileshare/ui/common/repo/transfer_history_repo.dart';
+import 'package:fileshare/ui/common/utils/snackbar_helper.dart';
+import 'package:fileshare/ui/services/local_db_service.dart';
+import 'package:fileshare/ui/services/p2p_connection_service.dart';
+import 'package:fileshare/ui/services/theme_service.dart';
 
 class ProfileViewModel extends AppBaseViewModel {
-  final _userService = locator<UserService>();
-  final _authService = locator<AuthenticationService>();
+  final _p2p = locator<P2PConnectionService>();
   final _themeService = locator<ThemeService>();
-  final _sessionService = locator<SessionService>();
-  final _sharedPrefs = locator<SharedPreferencesService>();
+  final _localDb = locator<LocalDbService>();
+  final _historyRepo = TransferHistoryRepo();
 
-  AppUser? get currentUser => _userService.currentUser;
-  String get userName => currentUser?.name ?? _sharedPrefs.userName ?? 'Unknown';
-  String get userEmail => currentUser?.email ?? _sharedPrefs.userEmail ?? '';
-  String get userRole => currentUser?.role.name ?? _sharedPrefs.userRole ?? 'member';
-  String? get userPhotoUrl => currentUser?.photoUrl;
+  String get deviceName => _p2p.userName;
+  String get devicePlatform => Platform.operatingSystem;
+  String get deviceVersion => Platform.operatingSystemVersion;
+
   bool get isDarkMode => _themeService.isDarkMode;
 
-  Duration get sessionRemaining => _sessionService.remainingTime;
-  bool get isSessionActive => _sessionService.isActive;
-
-  @override
-  List<ListenableServiceMixin> get listenableServices => [
-        ...super.listenableServices,
-        _sessionService,
-      ];
-
-  Future<void> logout() async {
-    final response = await dialogService.showCustomDialog(
-      variant: DialogType.error,
-      title: 'Sign Out?',
-      description: 'Are you sure you want to sign out of your account?',
-      data: {'type': 'warning'},
-    );
-
-    if (response?.confirmed != true) return;
-
-    await runSafe(() async {
-      await _sessionService.endSession();
-      await _authService.signOut();
-      await _sharedPrefs.clearSession();
-      await navigationService.replaceWithLoginView();
-    }, errorMessage: 'Failed to sign out.');
+  // Transfer stats
+  List<TransferTask> get allTransfers => _historyRepo.getAll();
+  int get totalTransfers => allTransfers.length;
+  int get totalSent =>
+      allTransfers.where((t) => t.direction == TransferDirection.send).length;
+  int get totalReceived =>
+      allTransfers.where((t) => t.direction == TransferDirection.receive).length;
+  int get successfulTransfers =>
+      allTransfers.where((t) => t.status == TransferStatus.completed).length;
+  String get totalDataTransferred {
+    final bytes = allTransfers.fold<int>(0, (sum, t) => sum + t.bytesTransferred);
+    return _formatBytes(bytes);
   }
 
-  Future<void> editProfile() async {
-    await dialogService.showCustomDialog(
-      variant: DialogType.infoAlert,
-      title: 'Edit Profile',
-      description: 'Profile editing will be available in the next version. Stay tuned!',
-      data: {'type': 'info'},
-    );
+  String get deviceInitial => deviceName.isNotEmpty ? deviceName[0].toUpperCase() : '?';
+
+  Future<void> init() async {
+    rebuildUi();
+  }
+
+  Future<void> editDeviceName(String newName) async {
+    if (newName.trim().isEmpty) return;
+    await _localDb.setPreference('device_name', newName.trim());
+    rebuildUi();
+    SnackbarHelper.info('Device name updated');
   }
 
   Future<void> toggleTheme() async {
     await _themeService.toggleTheme();
     SnackbarHelper.info(isDarkMode ? 'Dark mode enabled' : 'Light mode enabled');
     rebuildUi();
+  }
+
+  Future<void> clearTransferHistory() async {
+    await _historyRepo.clearAll();
+    rebuildUi();
+    SnackbarHelper.info('Transfer history cleared');
+  }
+
+  String _formatBytes(int bytes) {
+    if (bytes < 1024) return '$bytes B';
+    if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
+    if (bytes < 1024 * 1024 * 1024) {
+      return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+    }
+    return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
   }
 }

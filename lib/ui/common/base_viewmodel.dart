@@ -1,10 +1,10 @@
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/utils/snackbar_helper.dart';
-import 'package:template_project/ui/services/connectivity_service.dart';
-import 'package:template_project/ui/services/error_service.dart';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/utils/snackbar_helper.dart';
+import 'package:fileshare/ui/services/connectivity_service.dart';
+import 'package:fileshare/ui/services/error_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 abstract class AppBaseViewModel extends ReactiveViewModel {
   final navigationService = locator<NavigationService>();

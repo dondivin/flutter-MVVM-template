@@ -1,14 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
-import 'package:template_project/ui/common/components/skeleton_loader.dart';
-import 'package:template_project/ui/common/model/movie_model.dart';
-import 'package:template_project/ui/common/model/tv_show_model.dart';
-import 'package:template_project/ui/views/watch/movies/movie_detail_sheet.dart';
-import 'package:template_project/ui/views/watch/movies/series_detail_sheet.dart';
-import 'package:template_project/ui/views/watch/movies/movies_viewmodel.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/components/skeleton_loader.dart';
+import 'package:fileshare/ui/common/model/movie_model.dart';
+import 'package:fileshare/ui/common/model/tv_show_model.dart';
+import 'package:fileshare/ui/views/watch/movies/movie_detail_sheet.dart';
+import 'package:fileshare/ui/views/watch/movies/series_detail_sheet.dart';
+import 'package:fileshare/ui/views/watch/movies/movies_viewmodel.dart';
 
 class MoviesView extends StackedView<MoviesViewModel> {
   const MoviesView({super.key});

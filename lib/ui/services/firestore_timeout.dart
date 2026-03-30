@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:template_project/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
 
 const Duration firestoreReadTimeout = Duration(seconds: 15);
 const Duration firestoreWriteTimeout = Duration(seconds: 20);

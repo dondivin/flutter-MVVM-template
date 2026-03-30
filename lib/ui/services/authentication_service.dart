@@ -1,11 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:stacked/stacked.dart';
-import 'package:template_project/app/app.locator.dart';
-import 'package:template_project/ui/common/model/user_model.dart';
-import 'package:template_project/ui/common/repo/user_repo.dart';
-import 'package:template_project/ui/services/logger_service.dart';
-import 'package:template_project/ui/services/shared_preferences_service.dart';
+import 'package:fileshare/app/app.locator.dart';
+import 'package:fileshare/ui/common/model/user_model.dart';
+import 'package:fileshare/ui/common/repo/user_repo.dart';
+import 'package:fileshare/ui/services/logger_service.dart';
+import 'package:fileshare/ui/services/shared_preferences_service.dart';
 
 class AuthenticationService with ListenableServiceMixin {
   final _googleSignIn = GoogleSignIn();

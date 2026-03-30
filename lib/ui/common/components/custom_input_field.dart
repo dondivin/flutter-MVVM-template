@@ -1,11 +1,10 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:template_project/ui/common/theme/adaptive_helpers.dart';
+import 'package:fileshare/ui/common/theme/adaptive_helpers.dart';
 
 enum InputType {
   text,
